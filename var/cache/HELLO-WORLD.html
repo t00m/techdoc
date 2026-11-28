@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Hello world</title>
+    <title>Hello world - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <script defer src="quality-index.js"></script>
     <script defer src="resources/themes/techdoc/framework/kb4it/js/quality.js"></script>
     <!-- DATATABLES SETUP :: START -->
@@ -42,12 +43,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -65,8 +67,14 @@
 <meta property="og:title" content="Hello world">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KB4IT">
+<meta property="article:published_time" content="2026-05-20">
+<meta property="article:modified_time" content="2026-11-28T10:27:41+01:00">
+<meta property="article:author" content="Tomás Vírseda">
+<meta property="article:section" content="Note">
+<meta property="article:tag" content="github-pages">
 <meta property="og:description" content="First document in the techdoc knowledge base.">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Hello world", "name": "Hello world", "description": "First document in the techdoc knowledge base.", "inLanguage": "en", "datePublished": "2026-05-20", "dateModified": "2026-11-28T10:27:41+01:00", "learningResourceType": "Explanation", "author": {"@type": "Person", "name": "Tomás Vírseda"}, "keywords": "github-pages", "genre": "Note", "mentions": {"@type": "SoftwareApplication", "name": "KB4IT"}}]}</script>
 <link rel="icon" href="resources/themes/techdoc/images/logo.svg">
 <!-- /kb4it:meta -->
 </head>
@@ -98,6 +106,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -193,10 +207,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -212,19 +223,33 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
-            <div class="kb4it-navbar-title">
+
+            <div class="kb4it-navbar-title kb4it-has-actions">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Hello world"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Hello world</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- PAGE ACTIONS :: START -->
-                            <div class="kb4it-page-actions noprint">
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
+                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
+<ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#what-is-this">What is this?</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#workflow">Workflow</a></li>
+</ul>
+                            </div>
+                        </div>
+                        <!-- TITLE MENU :: END -->
+                    </li>
+                </ul>
+                <!-- PAGE ACTIONS :: START -->
+                <!-- Always visible: one row of icons under the title. -->
+                <div class="kb4it-page-actions noprint">
         <!-- EDIT BUTTON :: START -->
         <a class="kb4it-page-action" data-uk-tooltip="title: Edit document" aria-label="Edit document" href="https://github.com/t00m/techdoc/edit/main/source/HELLO-WORLD.md" target="_blank"><span data-uk-icon="pencil"></span></a>
         <!-- EDIT BUTTON :: END -->
+        <!-- EDITOR BUTTON :: START -->
+        <a class="kb4it-page-action" href="add.html" data-kb-edit="HELLO-WORLD.md" data-uk-tooltip="title: Edit in the editor" aria-label="Edit in the editor"><span data-uk-icon="file-edit"></span></a>
+        <!-- EDITOR BUTTON :: END -->
         <!-- PROPERTIES BUTTON :: START -->
         <a class="kb4it-page-action" href="#kb-info-details" data-uk-tooltip="title: Document properties" aria-label="Document properties"><span data-uk-icon="icon: hashtag; ratio: 1.0;"></span></a>
         <!-- PROPERTIES BUTTON :: END -->
@@ -239,10 +264,10 @@
                     <div class="uk-grid-collapse uk-child-width-expand@s uk-flex-middle" data-uk-grid>
                         <div class="uk-padding-large uk-background-muted">
                             <div class="uk-text-lead uk-text-center uk-text-danger">Source</div>
-                            <div class="uk-text-lead">HELLO-WORLD.md&#160;<a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
+                            <div class="uk-text-lead">HELLO-WORLD.md <a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
 </div>
                             <div class=""><textarea id="source-code" class="uk-width-1-1 uk-height-viewport">---
-Author: Tom&#225;s V&#237;rseda
+Author: Tomás Vírseda
 Category: Note
 Date: 2026-05-20
 DocType: Explanation
@@ -275,31 +300,32 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
 
 
 
-                            </div>
-                            <!-- PAGE ACTIONS :: END -->
-                            <!-- TITLE MENU CONTENTS :: START -->
-                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
-<ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#what-is-this">What is this?</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#workflow">Workflow</a></li>
-</ul>
-                            </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
-                        </div>
-                        <!-- TITLE MENU :: END -->
-                    </li>
-                </ul>
+                </div>
+                <!-- PAGE ACTIONS :: END -->
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- FOCUS BUTTON :: START -->
+                    <!-- A switch: hides everything but the top bar, the document and the side table of contents. "focus_mode": true starts it on. -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading kb-focus-toggle" href="#" role="button" aria-pressed="false" title="Focus mode" aria-label="Focus mode" data-kb-focus><span class="kb-focus-enter" data-uk-icon="expand"></span><span class="kb-focus-leave" data-uk-icon="shrink"></span></a>
+                    </li>
+                    <!-- FOCUS BUTTON :: END -->
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -309,10 +335,10 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -343,10 +369,13 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
         <h1 class="kb-print-doc-title">Hello world</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 <!-- HEADER STRIP :: START -->
 <div class="kb-doc-strip">
-    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 32 of 100, Stub" aria-label="Quality 32 of 100, Stub"><span class="kb-q-emblem kb-q-stub"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="32 100" stroke-linecap="round"></circle></svg><span class="num">32</span></span></a>
+    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 31 of 100, Stub" aria-label="Quality 31 of 100, Stub"><span class="kb-q-emblem kb-q-stub"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="31 100" stroke-linecap="round"></circle></svg><span class="num">31</span></span></a>
     <a class="uk-label kb-badge kb-label-doctype" href="DocType_Explanation.html" title="DocType: Explanation">Explanation</a>
     <span class="meta">
         <span><span class="k">Date</span>
@@ -379,49 +408,49 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
                 <div class="kb-group">
                     <h3>Classification</h3>
                     <dl>
-                        <dt>DocType</dt>
+                        <dt title="DocType">DocType</dt>
                         <dd>
-                            <a href="DocType_Explanation.html">Explanation</a>
+                            <span class="kb-item"><a class="kb-val" href="DocType_Explanation.html" title="Explanation">Explanation</a></span>
                         </dd>
-                        <dt>Category</dt>
+                        <dt title="Category">Category</dt>
                         <dd>
-                            <a href="Category_Note.html">Note</a>
+                            <span class="kb-item"><a class="kb-val" href="Category_Note.html" title="Note">Note</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Systems</h3>
                     <dl>
-                        <dt>Product</dt>
+                        <dt title="Product">Product</dt>
                         <dd>
-                            <a href="Product_KB4IT.html">KB4IT</a>
+                            <span class="kb-item"><a class="kb-val" href="Product_KB4IT.html" title="KB4IT">KB4IT</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Organisation</h3>
                     <dl>
-                        <dt>Author</dt>
+                        <dt title="Author">Author</dt>
                         <dd>
-                            <a href="Author_Tom%C3%A1s_V%C3%ADrseda.html">Tom&#225;s V&#237;rseda</a>
+                            <span class="kb-item"><a class="kb-val" href="Author_Tom%C3%A1s_V%C3%ADrseda.html" title="Tomás Vírseda">Tomás Vírseda</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Lifecycle</h3>
                     <dl>
-                        <dt>Date</dt>
+                        <dt title="Date">Date</dt>
                         <dd>
-                            <a href="events_20260520.html">2026-05-20 00:00:00</a>
+                            <span class="kb-item"><a class="kb-val" href="events_20260520.html" title="2026-05-20">2026-05-20</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Other</h3>
                     <dl>
-                        <dt>Tag</dt>
+                        <dt title="Tag">Tag</dt>
                         <dd>
-                            <a href="Tag_github-pages.html">github-pages</a>
+                            <span class="kb-item"><a class="kb-val" href="Tag_github-pages.html" title="github-pages">github-pages</a></span>
                         </dd>
                     </dl>
                 </div>
@@ -434,7 +463,7 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
 
 <div class="kb-q-panel kb-q-stub">
     <div>
-        <span class="kb-q-emblem big kb-q-stub"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="32 100" stroke-linecap="round"></circle></svg><span class="num">32</span></span>
+        <span class="kb-q-emblem big kb-q-stub"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="31 100" stroke-linecap="round"></circle></svg><span class="num">31</span></span>
         <div class="kb-q-chipline"><a class="kb-q-chip kb-q-stub" href="quality-guide.html#tiers" title="Tiers: Exemplary 75 and up, Complete 60 to 74, Basic 40 to 59, Stub under 40" data-uk-tooltip="pos: top-left">
             Stub</a></div>
         <div class="kb-q-rank" data-kb-doc="HELLO-WORLD.html"></div>
@@ -442,8 +471,8 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
     <div>
         <div class="kb-q-dim" data-kb-dim="findable" title="Can a reader find the document and know what it is? Points for the frontmatter keys, known values and a Summary." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-findable">Findable</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 60%"></span><span class="kb-q-tick"></span></span>
-            <span>9 / 15</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 53%"></span><span class="kb-q-tick"></span></span>
+            <span>8 / 15</span>
         </div>
         <div class="kb-q-dim" data-kb-dim="structured" title="Is it organised like its kind? Points for sections, a first section that gives context, the shape of its type and the sections of its skeleton." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-structured">Structured</a></span>
@@ -462,17 +491,17 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
         </div>
         <div class="kb-q-dim" data-kb-dim="current" title="Can a reader trust it today? Points for a final status and a recent Date." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-current">Current</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 73%"></span><span class="kb-q-tick"></span></span>
-            <span>15 / 20</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 72%"></span><span class="kb-q-tick"></span></span>
+            <span>14 / 20</span>
         </div>
         <ul class="kb-q-checks">
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Author key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
-            <li class="ok" title="Status, Priority and DocType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority and DocType</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Author key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
+            <li class="ok" title="Status, Priority, DocType, Category and WorkType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority, DocType, Category and WorkType</a></li>
             <li class="ok" title="The body is split into `##` sections, so readers can skim it and the table of contents works." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-sections">Two or more sections</a></li>
             <li class="todo" title="It has 64 words; the target for its type is 500. Code blocks do not count." data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-words">Write more: about 436 words</a><span class="gain">+22</span>
@@ -510,6 +539,9 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
             <li class="todo" title="Add an image: ![What it shows](resources/images/file.png), or a ```mermaid diagram." data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-image">Add an image or a diagram</a><span class="gain">+2</span>
 </li>
+            <li class="todo" title='Add "WorkType: Knowledge" for a procedure, note, post or report; Change, Incident, Task or Meeting for a record.' data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-core-keys">Add the WorkType key</a><span class="gain">+1</span>
+</li>
             <li class="todo" title='Add "Status: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Status key</a><span class="gain">+1</span>
 </li>
@@ -518,6 +550,9 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
 </li>
             <li class="todo" title='Add "Scope: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Scope key</a><span class="gain">+1</span>
+</li>
+            <li class="todo" title="Points halve every 8 years. Review the content, then set the Date to today." data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-freshness">Review it: it is 0 years old</a><span class="gain">+1</span>
 </li>
         </ul>
         <p class="kb-q-disclaimer">Quality measures structure, metadata, links and age. It does not check that the content is correct. <a href="quality-guide.html">How the score works</a></p>
@@ -555,9 +590,10 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
                 <dd>
 <code>HELLO-WORLD.md</code>: <a href="#modal-full-source" data-uk-toggle>View source</a>
                     , <a href="https://github.com/t00m/techdoc/edit/main/source/HELLO-WORLD.md" target="_blank" rel="noopener">Edit</a>
+                    , <a href="add.html" data-kb-edit="HELLO-WORLD.md">Edit in the editor</a>
                 </dd>
                 <dt>Built</dt>
-                <dd>Monday, October 26, 2026 at 21:41</dd>
+                <dd>Saturday, November 28, 2026 at 09:27</dd>
             </dl>
         </div>
         <!-- HISTORY PANEL :: END -->
@@ -565,6 +601,8 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
 </section>
 <!-- INFO CARD :: END -->
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
@@ -613,8 +651,8 @@ This repository is a live demo of KB4IT using the **techdoc** theme. Source file
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -666,6 +704,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

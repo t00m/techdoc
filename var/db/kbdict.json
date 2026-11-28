@@ -1,5 +1,5 @@
 {
-    "core_signature": "136ab68e1e7d0077b53359c055895acf82de52ad8baa197c615ba662a713f87d82342031ded7f5c21cba748a3be545e95e142ad404ba9db679d67e0203a1ee16",
+    "core_signature": "a9ce6899f5acf7ecd925c72f49cc357c98ce940886cb78f4f7e76c568edc42d70c076c686bef17eafc97e1c5cf8122799f350a959e308675683c94c8d3fa992e",
     "deployed": [
         "404.html",
         "Author.html",
@@ -338,6 +338,7 @@
         "add.html",
         "all.html",
         "bookmarks.html",
+        "diagrams.html",
         "events.html",
         "events_2011.html",
         "events_201107.html",
@@ -369,7 +370,7 @@
         "events_20260520.html",
         "events_20260522.html",
         "events_20260523.html",
-        "help.html",
+        "gallery.html",
         "index.html",
         "properties.html",
         "quality-guide.html",
@@ -2225,8 +2226,8 @@
             "SAP-BC-MONITOR-ST03-WORKLOAD-ANALYSIS.md"
         ]
     },
-    "kb4it_build": "0.10.0+unknown",
-    "kb4it_version": "0.10.0",
+    "kb4it_build": "0.12.0+unknown",
+    "kb4it_version": "0.12.0",
     "links": {
         "BATCH-RENAME-SED.md": [],
         "COPY-FILES-REMOTE-SERVER-SSH.md": [],
@@ -3367,6 +3368,23 @@
             ]
         }
     },
-    "pyyaml_version": "6.0.3",
+    "modified": {
+        "BATCH-RENAME-SED.md": "2026-11-28T10:27:41+01:00",
+        "COPY-FILES-REMOTE-SERVER-SSH.md": "2026-11-28T10:27:41+01:00",
+        "DNSIPHOSTNAME-RESOLUTION.md": "2026-11-28T10:27:41+01:00",
+        "HELLO-WORLD.md": "2026-11-28T10:27:41+01:00",
+        "KB4IT-WEBSITE-AUTOMATED-UPDATE.md": "2026-11-28T10:27:41+01:00",
+        "LINUX-SYSTEMD-JOURNALCTL.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-LINUX-REDHAT-APACHE-COMPILATION.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-MONITOR-ST03-WORKLOAD-ANALYSIS.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-ORA-SQL-QUERIES.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-OS-LINUX.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-SEC-BO-GENERATE-KEYSTORE-CERTIFICATE-BI40.md": "2026-11-28T10:27:41+01:00",
+        "SAP-BC-SFTP-SSH-KEY-CONNECTIVITY.md": "2026-11-28T10:27:41+01:00",
+        "SLES11-ZLINUX-DASD-PROVISIONING.md": "2026-11-28T10:27:41+01:00",
+        "X11-SSH-FORWARDING.md": "2026-11-28T10:27:41+01:00"
+    },
+    "profiles": {},
+    "pyyaml_version": "6.0.4",
     "site_signature": ""
 }

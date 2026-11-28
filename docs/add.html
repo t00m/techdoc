@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Add document</title>
+    <title>Add document - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <!-- DATATABLES SETUP :: START -->
     <script class="init">
         $(document).ready(function() {
@@ -40,12 +41,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -58,6 +60,7 @@
     </style>
     <!-- PRINT FOOTER :: END -->
 <!-- kb4it:meta -->
+<meta name="robots" content="noindex">
 <meta property="og:title" content="KB4IT">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KB4IT">
@@ -93,6 +96,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -188,10 +197,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -207,24 +213,31 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
+
             <div class="kb4it-navbar-title">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Add document"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Add document</span></a>
-
                     </li>
                 </ul>
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -234,10 +247,10 @@
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -268,8 +281,13 @@
         <h1 class="kb-print-doc-title">Add document</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- DOCUMENT BODY :: START -->
     <div class="kb-content kb-content-md uk-margin" data-uk-lightbox="toggle: a.kb-zoom; animation: fade">
 <!-- ADD DOCUMENT :: START -->
@@ -286,7 +304,7 @@
     <div class="kb-add-note uk-alert-primary" data-uk-alert>
         <span data-uk-icon="icon: git-branch; ratio: 0.9"></span>
         <strong>Online repository:</strong> The document source is hosted at
-        <a href="https://github.com/t00m/techdoc/edit/main/source" target="_blank">
+        <a href="https://github.com/t00m/techdoc/tree/main/source" target="_blank">
             https://github.com/t00m/techdoc
         </a>,  navigate to the source folder to upload your new file.
     </div>
@@ -421,6 +439,22 @@
                 </div>
             </div>
         </div>
+        <div>
+            <div class="uk-card uk-card-default uk-card-hover uk-card-small kb-add-card" style="border-top: 3px solid #6d28d9;">
+                <div class="uk-card-header kb-add-card-header">
+                    <h3 class="kb-h3">
+                        <span data-uk-icon="icon: user; ratio: 0.95" style="color: #6d28d9;"></span>
+                        Add Person profile
+                    </h3>
+                </div>
+                <div class="uk-card-body kb-add-card-body">
+                    <p class="uk-margin-remove">A person named in the documents: role, team and how to reach them. Save it in the source folder and rebuild to show it on the person's page.</p>
+                </div>
+                <div class="uk-card-footer kb-add-card-footer">
+                    <button class="uk-button uk-button-small uk-button-primary" data-kb-open="person">Create</button>
+                </div>
+            </div>
+        </div>
     </div>
     <!-- CATEGORY CARDS :: END -->
 
@@ -430,7 +464,7 @@
 <!-- EDITOR DATA :: START -->
 <link rel="stylesheet" href="resources/editor/kb4it-editor.css">
 <script id="kb-add-keys" type="application/json">{"Author": [{"v": "Tom\u00e1s V\u00edrseda", "c": 6}], "Bookmark": [{"v": "Yes", "c": 1}], "Category": [{"v": "Note", "c": 3}, {"v": "Procedure", "c": 10}, {"v": "Report", "c": 1}], "Command": [{"v": "apachectl", "c": 1}, {"v": "cat", "c": 1}, {"v": "chown", "c": 1}, {"v": "configure", "c": 1}, {"v": "cp", "c": 2}, {"v": "crontab", "c": 1}, {"v": "curl", "c": 1}, {"v": "dasd_configure", "c": 1}, {"v": "dasdfmt", "c": 1}, {"v": "date", "c": 1}, {"v": "dd", "c": 1}, {"v": "dnf", "c": 1}, {"v": "du", "c": 1}, {"v": "echo", "c": 1}, {"v": "eval", "c": 1}, {"v": "fdasd", "c": 1}, {"v": "find", "c": 3}, {"v": "getent", "c": 1}, {"v": "git", "c": 1}, {"v": "grep", "c": 3}, {"v": "java", "c": 1}, {"v": "journalctl", "c": 1}, {"v": "kb4it", "c": 1}, {"v": "ls", "c": 2}, {"v": "lsdasd", "c": 1}, {"v": "lvcreate", "c": 1}, {"v": "lvs", "c": 1}, {"v": "mailx", "c": 1}, {"v": "make", "c": 1}, {"v": "mkdir", "c": 1}, {"v": "mkreiserfs", "c": 1}, {"v": "nc", "c": 1}, {"v": "nice", "c": 1}, {"v": "nohup", "c": 1}, {"v": "nslookup", "c": 1}, {"v": "openssl", "c": 1}, {"v": "pvcreate", "c": 1}, {"v": "python3", "c": 1}, {"v": "rpm", "c": 1}, {"v": "rsync", "c": 2}, {"v": "scp", "c": 1}, {"v": "sed", "c": 1}, {"v": "sftp", "c": 1}, {"v": "sqlplus", "c": 1}, {"v": "ssh", "c": 3}, {"v": "ssh-add", "c": 1}, {"v": "ssh-agent", "c": 1}, {"v": "ssh-keygen", "c": 1}, {"v": "sshpass", "c": 1}, {"v": "sudo", "c": 1}, {"v": "systemctl", "c": 2}, {"v": "vgcreate", "c": 1}, {"v": "vgextend", "c": 1}, {"v": "vgs", "c": 1}, {"v": "vi", "c": 1}, {"v": "wget", "c": 1}, {"v": "xargs", "c": 1}, {"v": "xauth", "c": 1}, {"v": "xsltproc", "c": 1}, {"v": "xterm", "c": 1}, {"v": "yum", "c": 1}], "Database": [{"v": "Oracle", "c": 1}], "DocType": [{"v": "Explanation", "c": 1}, {"v": "How-to guide", "c": 5}, {"v": "Reference", "c": 6}, {"v": "Tutorial", "c": 2}], "Environment": [{"v": "Development", "c": 1}, {"v": "Production", "c": 2}, {"v": "Quality", "c": 1}], "EnvVar": [{"v": "$DISPLAY", "c": 1}], "Filename": [{"v": "/etc/hosts", "c": 1}, {"v": "/etc/nsswitch.conf", "c": 1}, {"v": "fstab", "c": 1}, {"v": "journald.conf", "c": 1}, {"v": "journald.conf.back", "c": 1}, {"v": "sshd_config", "c": 1}], "Filesystem": [{"v": "/dev", "c": 1}, {"v": "/etc", "c": 5}, {"v": "/etc/fstab", "c": 1}, {"v": "/etc/ssh", "c": 2}, {"v": "/etc/systemd", "c": 1}, {"v": "/home", "c": 1}, {"v": "/intranet27", "c": 1}, {"v": "/oracle", "c": 2}, {"v": "/proc", "c": 1}, {"v": "/tmp", "c": 2}, {"v": "/usr/sap", "c": 2}, {"v": "/usr/sap/BO2", "c": 1}, {"v": "/var", "c": 1}, {"v": "/var/log", "c": 2}, {"v": "/var/log/journal", "c": 1}, {"v": "~/.ssh", "c": 1}], "OS": [{"v": "Linux", "c": 11}, {"v": "Solaris", "c": 1}, {"v": "Unix", "c": 3}, {"v": "Windows", "c": 1}], "Priority": [{"v": "Normal", "c": 3}, {"v": "Very high", "c": 1}], "Product": [{"v": "AIX", "c": 2}, {"v": "Apache", "c": 1}, {"v": "Crontab", "c": 1}, {"v": "DMS", "c": 1}, {"v": "Domino", "c": 1}, {"v": "GitLab", "c": 1}, {"v": "KB4IT", "c": 3}, {"v": "Markdown", "c": 1}, {"v": "MobaXterm", "c": 1}, {"v": "OpenSSH", "c": 2}, {"v": "OpenSSL", "c": 1}, {"v": "Putty", "c": 1}, {"v": "RHEL", "c": 4}, {"v": "ReiserFS", "c": 1}, {"v": "SAP BusinessObjects BI", "c": 1}, {"v": "SAP Content Server", "c": 1}, {"v": "SAP GUI", "c": 1}, {"v": "SAP JVM", "c": 1}, {"v": "SAP Netweaver", "c": 2}, {"v": "SFTP", "c": 1}, {"v": "SQLPlus", "c": 1}, {"v": "SSH", "c": 2}, {"v": "SUM", "c": 1}, {"v": "SUSE Linux Enterprise Server 11", "c": 1}, {"v": "Solaris", "c": 1}, {"v": "Ubuntu", "c": 1}, {"v": "Xming", "c": 1}, {"v": "s390x", "c": 1}], "Protocol": [{"v": "CPIC", "c": 1}, {"v": "FTP", "c": 1}, {"v": "HTTP", "c": 1}, {"v": "HTTPS", "c": 1}, {"v": "LCOM", "c": 1}, {"v": "NNTP", "c": 1}, {"v": "RFC", "c": 1}, {"v": "SFTP", "c": 1}, {"v": "SMTP", "c": 1}, {"v": "SSH", "c": 5}, {"v": "SSL", "c": 1}, {"v": "X11", "c": 1}], "Scope": [{"v": "Database Administration", "c": 2}, {"v": "Infrastructure", "c": 1}, {"v": "Knowledge Management", "c": 1}, {"v": "Linux Administration", "c": 2}, {"v": "SAP Basis", "c": 5}, {"v": "Unix Administration", "c": 6}], "Server": [{"v": "SAP-DEV", "c": 1}, {"v": "SAP-PRD", "c": 1}, {"v": "SAP-QUA", "c": 1}, {"v": "VENDOR-SFTP-PRD", "c": 1}, {"v": "VENDOR-SFTP-UAT", "c": 1}, {"v": "lxzlin01", "c": 1}, {"v": "lxzlin02", "c": 1}], "Service": [{"v": "sshd", "c": 1}], "Status": [{"v": "Draft", "c": 1}, {"v": "Released", "c": 4}], "Subsystem": [{"v": "LVM", "c": 1}, {"v": "Systemd", "c": 2}], "Table": [{"v": "ALL_TABLES", "c": 1}, {"v": "DATABASE_PROPERTIES", "c": 1}, {"v": "DBA_DATA_FILES", "c": 1}, {"v": "DBA_FREE_SPACE", "c": 1}, {"v": "DBA_HIST_SEG_STAT", "c": 1}, {"v": "DBA_HIST_SNAPSHOT", "c": 1}, {"v": "DBA_INDEXES", "c": 1}, {"v": "DBA_OBJECTS", "c": 1}, {"v": "DBA_REGISTRY", "c": 1}, {"v": "DBA_SEGMENTS", "c": 1}, {"v": "DBA_TABLES", "c": 1}, {"v": "DBA_TABLESPACES", "c": 1}, {"v": "DBA_TEMP_FILES", "c": 1}, {"v": "DBA_TEMP_FREE_SPACE", "c": 1}, {"v": "DBA_USERS", "c": 1}, {"v": "RSSTATMANREQMAP", "c": 1}, {"v": "SYS.V_$TEMP_EXTENT_POOL", "c": 1}, {"v": "SYS.V_$TEMP_SPACE_HEADER", "c": 1}, {"v": "T000", "c": 1}, {"v": "USER_SEGMENTS", "c": 1}, {"v": "USR02", "c": 1}, {"v": "V$DATABASE", "c": 1}, {"v": "V$DATAFILE", "c": 1}, {"v": "V$INSTANCE", "c": 1}, {"v": "V$LOG", "c": 1}, {"v": "V$LOGFILE", "c": 1}, {"v": "V$PARAMETER", "c": 1}, {"v": "V$SESSION_CONNECT_INFO", "c": 1}, {"v": "V$VERSION", "c": 1}], "Tag": [{"v": "DNS", "c": 1}, {"v": "agent", "c": 1}, {"v": "apache", "c": 1}, {"v": "autoextend", "c": 1}, {"v": "automation", "c": 1}, {"v": "basis", "c": 1}, {"v": "batch", "c": 1}, {"v": "bottleneck", "c": 1}, {"v": "buffer", "c": 1}, {"v": "certificate", "c": 1}, {"v": "clear", "c": 1}, {"v": "client", "c": 1}, {"v": "commands", "c": 1}, {"v": "compilation", "c": 1}, {"v": "copy", "c": 1}, {"v": "daemon", "c": 1}, {"v": "dasd", "c": 1}, {"v": "datafile", "c": 1}, {"v": "discovery", "c": 1}, {"v": "display", "c": 1}, {"v": "ed25519", "c": 1}, {"v": "forwarding", "c": 1}, {"v": "github-pages", "c": 1}, {"v": "graphical", "c": 1}, {"v": "group", "c": 1}, {"v": "growth", "c": 1}, {"v": "hosts", "c": 1}, {"v": "httpd", "c": 1}, {"v": "in-place", "c": 1}, {"v": "instance", "c": 1}, {"v": "journal", "c": 1}, {"v": "key pair", "c": 1}, {"v": "keystore", "c": 1}, {"v": "locking", "c": 1}, {"v": "log", "c": 1}, {"v": "memory", "c": 1}, {"v": "message", "c": 1}, {"v": "migration", "c": 1}, {"v": "network", "c": 2}, {"v": "nsswitch", "c": 1}, {"v": "pkcs12", "c": 1}, {"v": "query", "c": 1}, {"v": "redolog", "c": 1}, {"v": "remote", "c": 2}, {"v": "rename", "c": 1}, {"v": "repository", "c": 1}, {"v": "resolve", "c": 1}, {"v": "response time", "c": 1}, {"v": "scripting", "c": 1}, {"v": "secure", "c": 1}, {"v": "segment", "c": 1}, {"v": "size", "c": 1}, {"v": "slow", "c": 1}, {"v": "table", "c": 1}, {"v": "tablespace", "c": 1}, {"v": "text", "c": 1}, {"v": "tracking", "c": 1}, {"v": "transfer", "c": 1}, {"v": "undo", "c": 1}, {"v": "unit", "c": 1}, {"v": "useful", "c": 1}, {"v": "vacuum", "c": 1}, {"v": "wait time", "c": 1}, {"v": "webserver", "c": 1}, {"v": "work process", "c": 1}, {"v": "workload", "c": 1}], "Team": [{"v": "SAP", "c": 1}, {"v": "SAP Basis", "c": 1}, {"v": "Unix", "c": 1}], "Topic": [{"v": "Administration", "c": 3}, {"v": "Analysis", "c": 1}, {"v": "Archiving", "c": 1}, {"v": "Configuration", "c": 2}, {"v": "Connectivity", "c": 2}, {"v": "Documentation", "c": 1}, {"v": "Housekeeping", "c": 2}, {"v": "Installation", "c": 2}, {"v": "Knowledge Management", "c": 1}, {"v": "Maintenance", "c": 1}, {"v": "Migration", "c": 2}, {"v": "Monitoring", "c": 4}, {"v": "Network", "c": 1}, {"v": "Operation", "c": 3}, {"v": "Performance", "c": 2}, {"v": "Security", "c": 3}, {"v": "Troubleshooting", "c": 5}, {"v": "User", "c": 1}], "Transaction": [{"v": "DB02", "c": 1}, {"v": "DB04", "c": 1}, {"v": "RZ04", "c": 1}, {"v": "RZ10", "c": 1}, {"v": "RZ11", "c": 1}, {"v": "SM12", "c": 1}, {"v": "SM13", "c": 1}, {"v": "SM50", "c": 1}, {"v": "ST02", "c": 1}, {"v": "ST05", "c": 1}, {"v": "ST06", "c": 1}], "User": [{"v": "oracle", "c": 1}, {"v": "sapcs", "c": 1}], "Website": [{"v": "linuxhandbook.com", "c": 1}]}</script>
-<script id="kb-add-skeletons" type="application/json">{"change": {"name": "Change", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Reference\nCategory: Record\nWorkType: Change\nPriority: Normal\nStatus: New\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the change\n\n## Overview\n\nDescribe the change: what, where, when and why.\n\n## Impact\n\nDescribe the systems and users affected, and the downtime.\n\n## Rollback\n\nDescribe how to undo the change if it fails.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "incident": {"name": "Incident", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Reference\nCategory: Record\nWorkType: Incident\nPriority: Normal\nStatus: New\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the incident\n\n## Summary\n\nSummarise what failed, for whom and for how long.\n\n## Timeline\n\n- HH:MM Describe the first event, such as the alert.\n- HH:MM Describe the next event, up to the recovery.\n\n## Root Cause\n\nExplain why it failed.\n\n## Resolution\n\nDescribe what fixed it, and what prevents it from happening again.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "meeting": {"name": "Meeting", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Reference\nCategory: Minutes\nWorkType: Meeting\nStatus: New\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the meeting\n\n## Objective\n\nSay why the meeting took place and what it had to decide.\n\n## Attendees\n\n- List each attendee with their role.\n\n## Agenda\n\n- Describe the first agenda item.\n- Describe the next agenda item.\n\n## Notes\n\nRecord the discussion and the decisions taken.\n\n## Action Items\n\n- [ ] Describe the action, with its owner and due date.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "note": {"name": "Note", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Explanation\nCategory: Note\nStatus: Draft\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the note\n\n## Overview\n\nSay what this note is about and why it matters.\n\n## Details\n\nExplain the topic: background, how it works, what to keep in mind.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "post": {"name": "Post", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Explanation\nCategory: Post\nStatus: Draft\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the post\n\n## Overview\n\nSay what this post is about and who should read it.\n\n## Details\n\nWrite the body of the post: what happened, what changed, what it means for the reader.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "procedure": {"name": "Procedure", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: How-to guide\nCategory: Procedure\nPriority: Normal\nStatus: Draft\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the procedure\n\n## Introduction\n\nSay what this procedure achieves and when to use it.\n\n## Prerequisites\n\n- Access, role or authorisation needed.\n- Systems, tools or files needed before you start.\n\n## Steps\n\n1. Describe the first step.\n2. Describe the second step.\n3. Describe the third step.\n\n```bash\nreplace-with-the-command --and-its-options\n```\n\n## Verification\n\nExplain how to check that the procedure worked.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "report": {"name": "Report", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Reference\nCategory: Report\nStatus: Draft\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the report\n\n## Executive Summary\n\nSummarise the main findings and the decision you need, in a few lines.\n\n## Findings\n\n| Area | Finding | Impact |\n|---|---|---|\n| System or process | What you found | High, Medium or Low |\n\n## Recommendations\n\n- Recommend the first action, with an owner and a date.\n- Recommend the next action, with an owner and a date.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "task": {"name": "Task", "text": "---\nAuthor:\nDate: YYYY-MM-DD\nVersion: 1.0\nDocType: Reference\nCategory: Record\nWorkType: Task\nPriority: Normal\nStatus: New\nSummary:\nTag:\nTopic:\nScope:\nProduct:\n---\n\n# Title of the task\n\n## Objective\n\nDescribe what this task must achieve and why.\n\n## Acceptance Criteria\n\n- [ ] Describe the first condition for done.\n- [ ] Describe the second condition for done.\n\n## Notes\n\nRecord decisions, findings and links gathered while working.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}}</script>
+<script id="kb-add-skeletons" type="application/json">{"change": {"name": "Change", "text": "---\nAuthor:\nCategory: Record\nDate: YYYY-MM-DD\nDocType: Reference\nDowntime:\nDowntimeEnd:\nDowntimeStart:\nEnvironment:\nPriority: Normal\nProduct:\nSID:\nScheduledEnd:\nScheduledStart:\nScope:\nStatus: New\nSummary:\nTag:\nTeam:\nTopic:\nWorkType: Change\n---\n\n# Title of the change\n\n## Overview\n\nDescribe the change: what, where, when and why.\n\n- Type: Standard, Normal or Emergency.\n- Requested by: name the requester and the ticket.\n- Affected: list the systems and services.\n- Related: link the incidents, problems and changes behind it.\n\n### Approvals\n\n| Approval | Name | Date | Decision |\n|---|---|---|---|\n| Technical | Approver | YYYY-MM-DD | Approved |\n| Service owner or CAB | Approver | YYYY-MM-DD | Approved |\n\n## Impact\n\nDescribe the business and technical impact: who loses what, and for how long.\nSet Downtime to Yes, with DowntimeStart and DowntimeEnd, when a service stops.\n\n### Risks\n\n| Risk | Probability | Impact | Mitigation |\n|---|---|---|---|\n| What can go wrong | High, Medium or Low | High, Medium or Low | How you prevent or limit it |\n\nList the dependencies: interfaces, jobs or teams that must be ready.\n\n## Implementation Plan\n\nList the prerequisites and the pre-checks, such as a recent backup and free disk space.\n\n1. Describe the first step, with its owner and its expected result.\n2. Describe the next step, with its owner and its expected result.\n\n```bash\nreplace-with-the-command --and-its-options\n```\n\n## Verification\n\nDescribe the checks after the change: services up, logs clean, users confirm.\n\n## Rollback\n\nSay when to roll back: the decision criteria and the latest time to decide.\n\n1. Describe the first rollback step.\n2. Describe the next rollback step, up to the check that proves the old state is back.\n\nState how long a full rollback takes.\n\n## Result\n\nRecord the outcome: Successful, Failed or Rolled back, with the actual start and end times.\n\n- Describe the deviations from the plan and the unexpected issues.\n- [ ] Describe the follow-up action, with its owner and due date (YYYY-MM-DD).\n- Name the lessons learned and the documents to update.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "incident": {"name": "Incident", "text": "---\nAuthor:\nCategory: Record\nDate: YYYY-MM-DD\nDetectedDate:\nDocType: Reference\nEnvironment:\nPriority: Normal\nProduct:\nResolvedDate:\nSID:\nScope:\nStatus: New\nSummary:\nTag:\nTeam:\nTopic:\nWorkType: Incident\n---\n\n# Title of the incident\n\n## Summary\n\nSummarise what failed, for whom and for how long.\n\n- Affected: list the systems, services and users.\n- Business impact: say what stopped or slowed down.\n- Detected by: name the monitoring alert, the user report or the ticket.\n\n## Timeline\n\nWrite HH:MM, or YYYY-MM-DD HH:MM when the incident spans more than one day.\n\n- HH:MM Incident detected: describe the alert or the first report.\n- HH:MM Investigation started: say who took it.\n- HH:MM Workaround applied or service restored.\n- HH:MM Root cause identified and permanent fix in place.\n\n## Investigation\n\nDescribe the symptoms and the error messages, as users and the logs show them.\n\n```text\nPaste the relevant log lines or the error message.\n```\n\nList the diagnostic commands, what you tested and what you found.\nName the vendor support case, if you opened one.\n\n## Root Cause\n\nExplain why it failed. Link the change or the problem record behind it.\n\n## Resolution\n\nDescribe the workaround that restored the service and the permanent fix, with the commands and configuration changes.\nSay how you checked the fix and who confirmed that the service works again.\n\n## Follow-up Actions\n\n- [ ] Describe the preventive action, with its owner and due date (YYYY-MM-DD).\n- [ ] Write or update the knowledge article or procedure that would have helped.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "meeting": {"name": "Meeting", "text": "---\nAuthor:\nCategory: Minutes\nDate: YYYY-MM-DD\nDocType: Reference\nProduct:\nScope:\nStatus: New\nSummary:\nTag:\nTeam:\nTopic:\nWorkType: Meeting\n---\n\n# Title of the meeting\n\n## Objective\n\nSay why the meeting took place and what it had to decide.\nGive the room or the call link, and link the minutes of the previous meeting.\n\n## Attendees\n\n- List each attendee with their role. Mark the organiser and who was absent.\n\n## Agenda\n\n- Describe the first agenda item.\n- Describe the next agenda item.\n\n## Notes\n\nRecord the discussion of each agenda item: technical details, risks found and open questions.\n\n## Decisions\n\n- Describe each decision, who took it and the record it leads to, such as a change.\n\n## Action Items\n\n- [ ] Describe the action, with its owner and due date (YYYY-MM-DD).\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "note": {"name": "Note", "text": "---\nAuthor:\nCategory: Note\nDate: YYYY-MM-DD\nDocType: Explanation\nProduct:\nReviewDate:\nScope:\nStatus: Draft\nSummary:\nTag:\nTopic:\nWorkType: Knowledge\n---\n\n# Title of the note\n\n## Overview\n\nSay what this note is about and why it matters.\n\n## Details\n\nExplain the topic: background, how it works, what to keep in mind.\nName the environment and the versions you tested it on.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "post": {"name": "Post", "text": "---\nAuthor:\nCategory: Post\nDate: YYYY-MM-DD\nDocType: Explanation\nProduct:\nScope:\nStatus: Draft\nSummary:\nTag:\nTopic:\nWorkType: Knowledge\n---\n\n# Title of the post\n\n## Overview\n\nSay what this post is about and who should read it.\n\n## Details\n\nWrite the body of the post: what happened, what changed, what it means for the reader.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "procedure": {"name": "Procedure", "text": "---\nAuthor:\nCategory: Procedure\nDate: YYYY-MM-DD\nDocType: How-to guide\nEnvironment:\nPeriodicity:\nPriority: Normal\nProduct:\nReviewDate:\nSID:\nScope:\nStatus: Draft\nSummary:\nTag:\nTeam:\nTopic:\nWorkType: Knowledge\n---\n\n# Title of the procedure\n\n## Introduction\n\nSay what this procedure achieves and when to use it.\nName the systems it applies to, how long it takes and the risk of running it.\n\n## Prerequisites\n\n- Access, role or authorisation needed.\n- Systems, tools or files needed before you start.\n- Backup or maintenance window, if the procedure changes data.\n\n## Steps\n\n1. Describe the first step.\n2. Describe the second step and the output you expect.\n3. Describe a conditional step: say when it applies and which step comes next.\n\n```bash\nreplace-with-the-command --and-its-options\n```\n\n```text\nPaste the output you expect.\n```\n\n!!! warning \"Risky step\"\n    Say what can go wrong in this step and how to avoid it.\n\n## Verification\n\nExplain how to check that the procedure worked, and what to do if a check fails.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "report": {"name": "Report", "text": "---\nAuthor:\nCategory: Report\nDate: YYYY-MM-DD\nDocType: Reference\nProduct:\nScope:\nStatus: Draft\nSummary:\nTag:\nTopic:\nWorkType: Knowledge\n---\n\n# Title of the report\n\n## Executive Summary\n\nSummarise the main findings and the decision you need, in a few lines.\nState the period the report covers and where the data comes from.\n\n## Findings\n\n| Area | Finding | Impact |\n|---|---|---|\n| System or process | What you found | High, Medium or Low |\n\n## Recommendations\n\n- Recommend the first action, with an owner and a due date (YYYY-MM-DD).\n- Recommend the next action, with an owner and a due date (YYYY-MM-DD).\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "task": {"name": "Task", "text": "---\nAuthor:\nCategory: Record\nDate: YYYY-MM-DD\nDocType: Reference\nDueDate:\nPriority: Normal\nProduct:\nScope:\nStatus: New\nSummary:\nTag:\nTeam:\nTopic:\nWorkType: Task\n---\n\n# Title of the task\n\n## Objective\n\nDescribe what this task must achieve and why.\nLink the incident, change or meeting it comes from, and name what it depends on.\n\n## Acceptance Criteria\n\n- [ ] Describe the first condition for done.\n- [ ] Describe the second condition for done.\n\n## Subtasks\n\n- [ ] Describe the first subtask, with its owner.\n- [ ] Describe the next subtask, with its owner.\n\n## Notes\n\nRecord decisions, findings and links gathered while working, one dated line each.\n\n- YYYY-MM-DD Describe what you did or found.\n\n## References\n\n- [SAP Note 0000000](https://me.sap.com/notes/0000000)\n- Link the documents this one builds on.\n"}, "person": {"name": "Person profile", "text": "---\nProfileOf: Author\nEmail: name@example.org\nRole: Role in the team\nTeam: Team name\n---\n\n# Full name\n\nWhat this person works on, and when to ask them.\n"}}</script>
 <!-- EDITOR DATA :: END -->
 
 <!-- EDITOR DIALOG :: START -->
@@ -440,7 +474,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #f0506e;">
-            <span class="kb-dialog-title" style="color: #f0506e;">Add Change</span>
+            <span class="kb-dialog-title" style="color: #f0506e;">Add Change<span id="kb-file-change" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A planned or completed modification to a system, process, or infrastructure component.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-change" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="change"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -483,7 +517,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #faa05a;">
-            <span class="kb-dialog-title" style="color: #faa05a;">Add Incident</span>
+            <span class="kb-dialog-title" style="color: #faa05a;">Add Incident<span id="kb-file-incident" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">An unexpected disruption or quality degradation of a service.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-incident" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="incident"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -526,7 +560,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #32d296;">
-            <span class="kb-dialog-title" style="color: #32d296;">Add Meeting</span>
+            <span class="kb-dialog-title" style="color: #32d296;">Add Meeting<span id="kb-file-meeting" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">Minutes or agenda for a team meeting, review, or discussion.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-meeting" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="meeting"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -569,7 +603,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #1e87f0;">
-            <span class="kb-dialog-title" style="color: #1e87f0;">Add Note</span>
+            <span class="kb-dialog-title" style="color: #1e87f0;">Add Note<span id="kb-file-note" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A free-form note, observation, or brief record.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-note" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="note"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -612,7 +646,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #1e87f0;">
-            <span class="kb-dialog-title" style="color: #1e87f0;">Add Post</span>
+            <span class="kb-dialog-title" style="color: #1e87f0;">Add Post<span id="kb-file-post" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A blog-style post, announcement, or article.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-post" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="post"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -655,7 +689,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #32d296;">
-            <span class="kb-dialog-title" style="color: #32d296;">Add Procedure</span>
+            <span class="kb-dialog-title" style="color: #32d296;">Add Procedure<span id="kb-file-procedure" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A step-by-step operational procedure or runbook.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-procedure" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="procedure"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -698,7 +732,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #888888;">
-            <span class="kb-dialog-title" style="color: #888888;">Add Report</span>
+            <span class="kb-dialog-title" style="color: #888888;">Add Report<span id="kb-file-report" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A formal or informal report summarising findings, metrics, or status.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-report" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="report"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -741,7 +775,7 @@
 
         <!-- DIALOG HEADER :: START -->
         <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #faa05a;">
-            <span class="kb-dialog-title" style="color: #faa05a;">Add Task</span>
+            <span class="kb-dialog-title" style="color: #faa05a;">Add Task<span id="kb-file-task" class="kb-dialog-file"></span></span>
             <span class="kb-dialog-desc">A work item or action to be tracked and completed.</span>
             <div class="kb-dialog-actions">
                 <button id="kb-save-task" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="task"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
@@ -777,6 +811,93 @@
     </div>
 </dialog>
 <!-- EDITOR DIALOG :: END -->
+<!-- EDITOR DIALOG :: START -->
+<!-- Full-screen dialog to write a new document of one category (see its id). -->
+<dialog id="modal-add-person" class="kb-dialog-modal">
+    <div class="kb-dialog">
+
+        <!-- DIALOG HEADER :: START -->
+        <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #6d28d9;">
+            <span class="kb-dialog-title" style="color: #6d28d9;">Add Person profile<span id="kb-file-person" class="kb-dialog-file"></span></span>
+            <span class="kb-dialog-desc">A person named in the documents: role, team and how to reach them. Save it in the source folder and rebuild to show it on the person's page.</span>
+            <div class="kb-dialog-actions">
+                <button id="kb-save-person" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="person"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
+                <button class="kb-btn kb-btn-small" type="button" data-kb-copy="person"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect width="12" height="16" x="3.5" y="2.5"></rect><polyline points="5 0.5 17.5 0.5 17.5 17"></polyline></svg>Copy</button>
+                <button class="kb-btn kb-btn-small" type="button" data-kb-close="person">Close</button>
+            </div>
+        </div>
+        <!-- DIALOG HEADER :: END -->
+
+        <!-- DIALOG BODY :: START -->
+        <div class="kb-dialog-body">
+
+            <!-- TEMPLATE EDITOR :: START -->
+            <div class="kb-pane-left">
+                <div class="kb-pane-label">Template</div>
+                <div id="kb-toolbar-person" class="kb-toolbar"></div>
+                <div id="kb-editor-person" class="kb-editor-host"></div>
+            </div>
+            <!-- TEMPLATE EDITOR :: END -->
+
+            <!-- PROPERTIES PANE :: START -->
+            <div class="kb-pane-right">
+                <div class="kb-pane-label">Properties</div>
+                <div class="kb-props-wrap">
+                    <div id="kb-props-person"></div>
+                </div>
+            </div>
+            <!-- PROPERTIES PANE :: END -->
+
+        </div>
+        <!-- DIALOG BODY :: END -->
+
+    </div>
+</dialog>
+<!-- EDITOR DIALOG :: END -->
+
+<!-- EDIT DIALOG :: START -->
+<!-- Full-screen dialog to edit an existing document; a document page opens it with add.html#edit=... -->
+<dialog id="modal-add-_edit" class="kb-dialog-modal">
+    <div class="kb-dialog">
+
+        <!-- DIALOG HEADER :: START -->
+        <div class="kb-dialog-header" tabindex="-1" style="border-bottom: 3px solid #1e87f0;">
+            <span class="kb-dialog-title" style="color: #1e87f0;">Edit <span id="kb-edit-name"></span></span>
+            <span class="kb-dialog-desc">Save it over the file in the source folder, then build again.</span>
+            <div class="kb-dialog-actions">
+                <button id="kb-save-_edit" class="kb-btn kb-btn-primary kb-btn-small" type="button" data-kb-save="_edit"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><polyline points="14,10 9.5,14.5 5,10"></polyline><rect width="13" height="1" x="3" y="17" fill="currentColor" stroke="none"></rect><line x1="9.5" y1="13.91" x2="9.5" y2="3"></line></svg><span class="kb-save-label">Save</span></button>
+                <button class="kb-btn kb-btn-small" type="button" data-kb-copy="_edit"><svg class="kb-btn-icon" width="17" height="17" viewbox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect width="12" height="16" x="3.5" y="2.5"></rect><polyline points="5 0.5 17.5 0.5 17.5 17"></polyline></svg>Copy</button>
+                <button class="kb-btn kb-btn-small" type="button" data-kb-close="_edit">Close</button>
+            </div>
+        </div>
+        <!-- DIALOG HEADER :: END -->
+
+        <!-- DIALOG BODY :: START -->
+        <div class="kb-dialog-body">
+
+            <!-- DOCUMENT EDITOR :: START -->
+            <div class="kb-pane-left">
+                <div class="kb-pane-label">Document</div>
+                <div id="kb-toolbar-_edit" class="kb-toolbar"></div>
+                <div id="kb-editor-_edit" class="kb-editor-host"></div>
+            </div>
+            <!-- DOCUMENT EDITOR :: END -->
+
+            <!-- PROPERTIES PANE :: START -->
+            <div class="kb-pane-right">
+                <div class="kb-pane-label">Properties</div>
+                <div class="kb-props-wrap">
+                    <div id="kb-props-_edit"></div>
+                </div>
+            </div>
+            <!-- PROPERTIES PANE :: END -->
+
+        </div>
+        <!-- DIALOG BODY :: END -->
+
+    </div>
+</dialog>
+<!-- EDIT DIALOG :: END -->
 
 <!-- EDITOR SCRIPTS :: START -->
 <script src="resources/editor/codemirror.min.js"></script>
@@ -795,8 +916,8 @@
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -848,6 +969,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

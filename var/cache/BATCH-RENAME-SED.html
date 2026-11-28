@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Batch rename with sed</title>
+    <title>Batch rename with sed - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <script defer src="quality-index.js"></script>
     <script defer src="resources/themes/techdoc/framework/kb4it/js/quality.js"></script>
     <!-- DATATABLES SETUP :: START -->
@@ -42,12 +43,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -64,8 +66,16 @@
 <meta property="og:title" content="Batch rename with sed">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KB4IT">
+<meta property="article:published_time" content="2026-04-16">
+<meta property="article:modified_time" content="2026-11-28T10:27:41+01:00">
+<meta property="article:section" content="Procedure">
+<meta property="article:tag" content="batch">
+<meta property="article:tag" content="rename">
+<meta property="article:tag" content="in-place">
+<meta property="article:tag" content="text">
 <meta property="og:description" content="Replace a property name across hundreds of Markdown files in a single operation - for example, renaming Updated: to Date: throughout an entire KB4IT document…">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "HowTo"], "headline": "Batch rename with sed", "name": "Batch rename with sed", "description": "Replace a property name across hundreds of Markdown files in a single operation - for example, renaming Updated: to Date: throughout an entire KB4IT document…", "inLanguage": "en", "datePublished": "2026-04-16", "dateModified": "2026-11-28T10:27:41+01:00", "learningResourceType": "How-to guide", "keywords": "batch, rename, in-place, text", "about": [{"@type": "Thing", "name": "Knowledge Management"}, {"@type": "Thing", "name": "Troubleshooting"}], "genre": "Procedure", "audience": {"@type": "Audience", "audienceType": "Linux Administration"}, "mentions": [{"@type": "SoftwareApplication", "name": "KB4IT"}, {"@type": "SoftwareApplication", "name": "Linux"}]}]}</script>
 <link rel="icon" href="resources/themes/techdoc/images/logo.svg">
 <!-- /kb4it:meta -->
 </head>
@@ -97,6 +107,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -192,10 +208,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -211,19 +224,41 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
-            <div class="kb4it-navbar-title">
+
+            <div class="kb4it-navbar-title kb4it-has-actions">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Batch rename with sed"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Batch rename with sed</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- PAGE ACTIONS :: START -->
-                            <div class="kb4it-page-actions noprint">
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
+                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
+<ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#goal">Goal</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#steps">Steps</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#1-dry-run-identify-affected-files">1. Dry Run - Identify Affected Files</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#2-single-directory">2. Single Directory</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#3-recursive-multiple-subdirectories">3. Recursive - Multiple Subdirectories</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#4-verify-the-result">4. Verify the Result</a></li>
+</ul>
+</li>
+</ul>
+                            </div>
+                        </div>
+                        <!-- TITLE MENU :: END -->
+                    </li>
+                </ul>
+                <!-- PAGE ACTIONS :: START -->
+                <!-- Always visible: one row of icons under the title. -->
+                <div class="kb4it-page-actions noprint">
         <!-- EDIT BUTTON :: START -->
         <a class="kb4it-page-action" data-uk-tooltip="title: Edit document" aria-label="Edit document" href="https://github.com/t00m/techdoc/edit/main/source/BATCH-RENAME-SED.md" target="_blank"><span data-uk-icon="pencil"></span></a>
         <!-- EDIT BUTTON :: END -->
+        <!-- EDITOR BUTTON :: START -->
+        <a class="kb4it-page-action" href="add.html" data-kb-edit="BATCH-RENAME-SED.md" data-uk-tooltip="title: Edit in the editor" aria-label="Edit in the editor"><span data-uk-icon="file-edit"></span></a>
+        <!-- EDITOR BUTTON :: END -->
         <!-- PROPERTIES BUTTON :: START -->
         <a class="kb4it-page-action" href="#kb-info-details" data-uk-tooltip="title: Document properties" aria-label="Document properties"><span data-uk-icon="icon: hashtag; ratio: 1.0;"></span></a>
         <!-- PROPERTIES BUTTON :: END -->
@@ -238,7 +273,7 @@
                     <div class="uk-grid-collapse uk-child-width-expand@s uk-flex-middle" data-uk-grid>
                         <div class="uk-padding-large uk-background-muted">
                             <div class="uk-text-lead uk-text-center uk-text-danger">Source</div>
-                            <div class="uk-text-lead">BATCH-RENAME-SED.md&#160;<a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
+                            <div class="uk-text-lead">BATCH-RENAME-SED.md <a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
 </div>
                             <div class=""><textarea id="source-code" class="uk-width-1-1 uk-height-viewport">---
 Category: Procedure
@@ -320,39 +355,32 @@ An empty result means the rename is complete.
 
 
 
-                            </div>
-                            <!-- PAGE ACTIONS :: END -->
-                            <!-- TITLE MENU CONTENTS :: START -->
-                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
-<ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#goal">Goal</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#steps">Steps</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#1-dry-run-identify-affected-files">1. Dry Run - Identify Affected Files</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#2-single-directory">2. Single Directory</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#3-recursive-multiple-subdirectories">3. Recursive - Multiple Subdirectories</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#4-verify-the-result">4. Verify the Result</a></li>
-</ul>
-</li>
-</ul>
-                            </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
-                        </div>
-                        <!-- TITLE MENU :: END -->
-                    </li>
-                </ul>
+                </div>
+                <!-- PAGE ACTIONS :: END -->
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- FOCUS BUTTON :: START -->
+                    <!-- A switch: hides everything but the top bar, the document and the side table of contents. "focus_mode": true starts it on. -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading kb-focus-toggle" href="#" role="button" aria-pressed="false" title="Focus mode" aria-label="Focus mode" data-kb-focus><span class="kb-focus-enter" data-uk-icon="expand"></span><span class="kb-focus-leave" data-uk-icon="shrink"></span></a>
+                    </li>
+                    <!-- FOCUS BUTTON :: END -->
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -362,10 +390,10 @@ An empty result means the rename is complete.
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -396,10 +424,13 @@ An empty result means the rename is complete.
         <h1 class="kb-print-doc-title">Batch rename with sed</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 <!-- HEADER STRIP :: START -->
 <div class="kb-doc-strip">
-    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 63 of 100, Complete" aria-label="Quality 63 of 100, Complete"><span class="kb-q-emblem kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="63 100" stroke-linecap="round"></circle></svg><span class="num">63</span></span></a>
+    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 61 of 100, Complete" aria-label="Quality 61 of 100, Complete"><span class="kb-q-emblem kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="61 100" stroke-linecap="round"></circle></svg><span class="num">61</span></span></a>
     <a class="uk-label kb-badge kb-label-doctype" href="DocType_How-to_guide.html" title="DocType: How-to guide">How-to guide</a>
     <span class="meta">
         <span><span class="k">Date</span>
@@ -436,67 +467,67 @@ An empty result means the rename is complete.
                 <div class="kb-group">
                     <h3>Classification</h3>
                     <dl>
-                        <dt>DocType</dt>
+                        <dt title="DocType">DocType</dt>
                         <dd>
-                            <a href="DocType_How-to_guide.html">How-to guide</a>
+                            <span class="kb-item"><a class="kb-val" href="DocType_How-to_guide.html" title="How-to guide">How-to guide</a></span>
                         </dd>
-                        <dt>Category</dt>
+                        <dt title="Category">Category</dt>
                         <dd>
-                            <a href="Category_Procedure.html">Procedure</a>
+                            <span class="kb-item"><a class="kb-val" href="Category_Procedure.html" title="Procedure">Procedure</a></span>
                         </dd>
-                        <dt>Topic</dt>
+                        <dt title="Topic">Topic</dt>
                         <dd>
-                            <a href="Topic_Knowledge_Management.html">Knowledge Management</a>,
-                            <a href="Topic_Troubleshooting.html">Troubleshooting</a>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Knowledge_Management.html" title="Knowledge Management">Knowledge Management</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Troubleshooting.html" title="Troubleshooting">Troubleshooting</a></span>
                         </dd>
-                        <dt>Scope</dt>
+                        <dt title="Scope">Scope</dt>
                         <dd>
-                            <a href="Scope_Linux_Administration.html">Linux Administration</a>
+                            <span class="kb-item"><a class="kb-val" href="Scope_Linux_Administration.html" title="Linux Administration">Linux Administration</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Systems</h3>
                     <dl>
-                        <dt>Product</dt>
+                        <dt title="Product">Product</dt>
                         <dd>
-                            <a href="Product_KB4IT.html">KB4IT</a>
+                            <span class="kb-item"><a class="kb-val" href="Product_KB4IT.html" title="KB4IT">KB4IT</a></span>
                         </dd>
-                        <dt>OS</dt>
+                        <dt title="OS">OS</dt>
                         <dd>
-                            <a href="OS_Linux.html">Linux</a>
+                            <span class="kb-item"><a class="kb-val" href="OS_Linux.html" title="Linux">Linux</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Technical objects</h3>
                     <dl>
-                        <dt>Command</dt>
+                        <dt title="Command">Command</dt>
                         <dd>
-                            <a class="kb-obj" href="Command_sed.html">sed</a>
-                            <a class="kb-obj" href="Command_find.html">find</a>
-                            <a class="kb-obj" href="Command_grep.html">grep</a>
+                            <a class="kb-obj kb-val" href="Command_sed.html" title="sed">sed</a>
+                            <a class="kb-obj kb-val" href="Command_find.html" title="find">find</a>
+                            <a class="kb-obj kb-val" href="Command_grep.html" title="grep">grep</a>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Lifecycle</h3>
                     <dl>
-                        <dt>Date</dt>
+                        <dt title="Date">Date</dt>
                         <dd>
-                            <a href="events_20260416.html">2026-04-16 00:00:00</a>
+                            <span class="kb-item"><a class="kb-val" href="events_20260416.html" title="2026-04-16">2026-04-16</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Other</h3>
                     <dl>
-                        <dt>Tag</dt>
+                        <dt title="Tag">Tag</dt>
                         <dd>
-                            <a href="Tag_batch.html">batch</a>,
-                            <a href="Tag_rename.html">rename</a>,
-                            <a href="Tag_in-place.html">in-place</a>,
-                            <a href="Tag_text.html">text</a>
+                            <span class="kb-item"><a class="kb-val" href="Tag_batch.html" title="batch">batch</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_rename.html" title="rename">rename</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_in-place.html" title="in-place">in-place</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_text.html" title="text">text</a></span>
                         </dd>
                     </dl>
                 </div>
@@ -509,7 +540,7 @@ An empty result means the rename is complete.
 
 <div class="kb-q-panel kb-q-complete">
     <div>
-        <span class="kb-q-emblem big kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="63 100" stroke-linecap="round"></circle></svg><span class="num">63</span></span>
+        <span class="kb-q-emblem big kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="61 100" stroke-linecap="round"></circle></svg><span class="num">61</span></span>
         <div class="kb-q-chipline"><a class="kb-q-chip kb-q-complete" href="quality-guide.html#tiers" title="Tiers: Exemplary 75 and up, Complete 60 to 74, Basic 40 to 59, Stub under 40" data-uk-tooltip="pos: top-left">
             Complete</a></div>
         <div class="kb-q-rank" data-kb-doc="BATCH-RENAME-SED.html"></div>
@@ -517,8 +548,8 @@ An empty result means the rename is complete.
     <div>
         <div class="kb-q-dim" data-kb-dim="findable" title="Can a reader find the document and know what it is? Points for the frontmatter keys, known values and a Summary." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-findable">Findable</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 67%"></span><span class="kb-q-tick"></span></span>
-            <span>10 / 15</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 60%"></span><span class="kb-q-tick"></span></span>
+            <span>9 / 15</span>
         </div>
         <div class="kb-q-dim" data-kb-dim="structured" title="Is it organised like its kind? Points for sections, a first section that gives context, the shape of its type and the sections of its skeleton." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-structured">Structured</a></span>
@@ -537,18 +568,18 @@ An empty result means the rename is complete.
         </div>
         <div class="kb-q-dim" data-kb-dim="current" title="Can a reader trust it today? Points for a final status and a recent Date." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-current">Current</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 68%"></span><span class="kb-q-tick"></span></span>
-            <span>14 / 20</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 67%"></span><span class="kb-q-tick"></span></span>
+            <span>13 / 20</span>
         </div>
         <ul class="kb-q-checks">
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
-            <li class="ok" title="Status, Priority and DocType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority and DocType</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
+            <li class="ok" title="Status, Priority, DocType, Category and WorkType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority, DocType, Category and WorkType</a></li>
             <li class="ok" title="The body is split into `##` sections, so readers can skim it and the table of contents works." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-sections">Two or more sections</a></li>
             <li class="ok" title="The body has the shape of its DocType." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-doctype-fit">Fits a how-to guide: numbered steps or a command</a></li>
             <li class="ok" title="The document has the sections of its skeleton, the template for its Category or WorkType." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-skeleton-section">Prerequisites section</a></li>
@@ -587,14 +618,17 @@ An empty result means the rename is complete.
             <li class="todo" title="Add an image: ![What it shows](resources/images/file.png), or a ```mermaid diagram." data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-image">Add an image or a diagram</a><span class="gain">+2</span>
 </li>
+            <li class="todo" title="Points halve every 3 years. Review the content, then set the Date to today." data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-freshness">Review it: it is 0 years old</a><span class="gain">+2</span>
+</li>
             <li class="todo" title='Add "Author: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Author key</a><span class="gain">+1</span>
 </li>
+            <li class="todo" title='Add "WorkType: Knowledge" for a procedure, note, post or report; Change, Incident, Task or Meeting for a record.' data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-core-keys">Add the WorkType key</a><span class="gain">+1</span>
+</li>
             <li class="todo" title='Add "Status: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Status key</a><span class="gain">+1</span>
-</li>
-            <li class="todo" title="Points halve every 3 years. Review the content, then set the Date to today." data-uk-tooltip="pos: top-left">
-<a href="quality-guide.html#check-freshness">Review it: it is 0 years old</a><span class="gain">+1</span>
 </li>
         </ul>
         <p class="kb-q-disclaimer">Quality measures structure, metadata, links and age. It does not check that the content is correct. <a href="quality-guide.html">How the score works</a></p>
@@ -632,9 +666,10 @@ An empty result means the rename is complete.
                 <dd>
 <code>BATCH-RENAME-SED.md</code>: <a href="#modal-full-source" data-uk-toggle>View source</a>
                     , <a href="https://github.com/t00m/techdoc/edit/main/source/BATCH-RENAME-SED.md" target="_blank" rel="noopener">Edit</a>
+                    , <a href="add.html" data-kb-edit="BATCH-RENAME-SED.md">Edit in the editor</a>
                 </dd>
                 <dt>Built</dt>
-                <dd>Monday, October 26, 2026 at 21:41</dd>
+                <dd>Saturday, November 28, 2026 at 09:27</dd>
             </dl>
         </div>
         <!-- HISTORY PANEL :: END -->
@@ -642,6 +677,8 @@ An empty result means the rename is complete.
 </section>
 <!-- INFO CARD :: END -->
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
@@ -769,8 +806,8 @@ An empty result means the rename is complete.
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -822,6 +859,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

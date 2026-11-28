@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Stats</title>
+    <title>Stats - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <!-- DATATABLES SETUP :: START -->
     <script class="init">
         $(document).ready(function() {
@@ -40,12 +41,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -58,6 +60,7 @@
     </style>
     <!-- PRINT FOOTER :: END -->
 <!-- kb4it:meta -->
+<meta name="robots" content="noindex, follow">
 <meta property="og:title" content="KB4IT">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KB4IT">
@@ -93,6 +96,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -188,10 +197,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -207,24 +213,31 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
+
             <div class="kb4it-navbar-title">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Stats"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Stats</span></a>
-
                     </li>
                 </ul>
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -234,10 +247,10 @@
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -268,8 +281,13 @@
         <h1 class="kb-print-doc-title">Stats</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- DOCUMENT BODY :: START -->
     <div class="kb-content kb-content-md uk-margin" data-uk-lightbox="toggle: a.kb-zoom; animation: fade">
 <!-- TOTALS :: START -->
@@ -284,221 +302,580 @@
         <span class="kb-stat-num">26</span>
         <span class="kb-stat-label">Properties</span>
     </a>
+    <a class="kb-stat-card" href="properties.html">
+        <span class="kb-stat-icon" data-uk-icon="icon: list; ratio: 1.4"></span>
+        <span class="kb-stat-num">291</span>
+        <span class="kb-stat-label">Values</span>
+    </a>
+    <div class="kb-stat-card">
+        <span class="kb-stat-icon" data-uk-icon="icon: calendar; ratio: 1.4"></span>
+        <span class="kb-stat-num">100%</span>
+        <span class="kb-stat-label">Dated</span>
+    </div>
+    <a class="kb-stat-card" href="bookmarks.html">
+        <span class="kb-stat-icon" data-uk-icon="icon: bookmark; ratio: 1.4"></span>
+        <span class="kb-stat-num">1</span>
+        <span class="kb-stat-label">Bookmarks</span>
+    </a>
+    <div class="kb-stat-card">
+        <span class="kb-stat-icon" data-uk-icon="icon: link; ratio: 1.4"></span>
+        <span class="kb-stat-num">0</span>
+        <span class="kb-stat-label">Links</span>
+    </div>
 </div>
 <!-- TOTALS :: END -->
+<!-- SECTIONS :: START -->
+<div class="uk-child-width-1-2@m uk-grid-small uk-grid-match kb-stats-cards" data-uk-grid>
+<!-- ACTIVITY :: START -->
 
-<!-- PROPERTY COUNTS :: START -->
-<div class="kb-stats-list">
-
+<div>
+    <section class="kb-stats-card">
+        <h2 class="kb-h2" id="stats-activity">Activity</h2>
+        <p class="kb-stats-summary">14 dated documents from 2011-07-14 to 2026-05-23; the busiest year is 2026, with 6.</p>
+        <button class="uk-button uk-button-default uk-button-small" type="button" data-uk-toggle="target: #stats-activity-details">Details</button>
+    </section>
+    <!-- ACTIVITY DETAILS :: START -->
+    <div id="stats-activity-details" class="uk-modal-container" data-uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" data-uk-close aria-label="Close"></button>
+            <h3 class="kb-h3" id="stats-activity-title">Activity</h3>
+            
+    <div class="uk-child-width-1-2@m" data-uk-grid>
+        <div>
+            <h4 class="kb-h4" id="stats-years">Documents per year</h4>
+            <div class="kb-stats-list">
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Author.html">Author</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Author.html">1</a>
+        <span class="kb-stats-key"><a href="events_2026.html">2026</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 100%"></div></div>
+        <span class="kb-stats-count">6</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Bookmark.html">Bookmark</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Bookmark.html">1</a>
+        <span class="kb-stats-key"><a href="events_2025.html">2025</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 17%"></div></div>
+        <span class="kb-stats-count">1</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Category.html">Category</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Category.html">3</a>
+        <span class="kb-stats-key"><a href="events_2024.html">2024</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 17%"></div></div>
+        <span class="kb-stats-count">1</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Command.html">Command</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 92%"></div>
-        </div>
-        <a class="kb-stats-count" href="Command.html">61</a>
+        <span class="kb-stats-key"><a href="events_2021.html">2021</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 33%"></div></div>
+        <span class="kb-stats-count">2</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Database.html">Database</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Database.html">1</a>
+        <span class="kb-stats-key"><a href="events_2019.html">2019</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 33%"></div></div>
+        <span class="kb-stats-count">2</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="DocType.html">DocType</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 6%"></div>
-        </div>
-        <a class="kb-stats-count" href="DocType.html">4</a>
+        <span class="kb-stats-key"><a href="events_2014.html">2014</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 17%"></div></div>
+        <span class="kb-stats-count">1</span>
     </div>
-
     <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Environment.html">Environment</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Environment.html">3</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="EnvVar.html">EnvVar</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="EnvVar.html">1</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Filename.html">Filename</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 9%"></div>
-        </div>
-        <a class="kb-stats-count" href="Filename.html">6</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Filesystem.html">Filesystem</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 24%"></div>
-        </div>
-        <a class="kb-stats-count" href="Filesystem.html">16</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="OS.html">OS</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 6%"></div>
-        </div>
-        <a class="kb-stats-count" href="OS.html">4</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Priority.html">Priority</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Priority.html">2</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Product.html">Product</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 42%"></div>
-        </div>
-        <a class="kb-stats-count" href="Product.html">28</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Protocol.html">Protocol</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 18%"></div>
-        </div>
-        <a class="kb-stats-count" href="Protocol.html">12</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Scope.html">Scope</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 9%"></div>
-        </div>
-        <a class="kb-stats-count" href="Scope.html">6</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Server.html">Server</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 10%"></div>
-        </div>
-        <a class="kb-stats-count" href="Server.html">7</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Service.html">Service</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Service.html">1</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Status.html">Status</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Status.html">2</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Subsystem.html">Subsystem</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Subsystem.html">2</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Table.html">Table</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 43%"></div>
-        </div>
-        <a class="kb-stats-count" href="Table.html">29</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Tag.html">Tag</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 100%"></div>
-        </div>
-        <a class="kb-stats-count" href="Tag.html">66</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Team.html">Team</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Team.html">3</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Topic.html">Topic</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 27%"></div>
-        </div>
-        <a class="kb-stats-count" href="Topic.html">18</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Transaction.html">Transaction</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 16%"></div>
-        </div>
-        <a class="kb-stats-count" href="Transaction.html">11</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="User.html">User</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="User.html">2</a>
-    </div>
-
-    <div class="kb-stats-row">
-        <a class="kb-stats-key" href="Website.html">Website</a>
-        <div class="kb-stats-bar-wrap">
-            <div class="kb-stats-bar" style="width: 4%"></div>
-        </div>
-        <a class="kb-stats-count" href="Website.html">1</a>
+        <span class="kb-stats-key"><a href="events_2011.html">2011</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 17%"></div></div>
+        <span class="kb-stats-count">1</span>
     </div>
 </div>
-<!-- PROPERTY COUNTS :: END -->
+
+        </div>
+        <div>
+            <h4 class="kb-h4" id="stats-months">Last 12 months</h4>
+            <div class="kb-stats-list">
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-06</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-07</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-08</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-09</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-10</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2025-11</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key"><a href="events_202512.html">2025-12</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 25%"></div></div>
+        <span class="kb-stats-count">1</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2026-01</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2026-02</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key">2026-03</span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 0%"></div></div>
+        <span class="kb-stats-count">0</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key"><a href="events_202604.html">2026-04</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 50%"></div></div>
+        <span class="kb-stats-count">2</span>
+    </div>
+    <div class="kb-stats-row">
+        <span class="kb-stats-key"><a href="events_202605.html">2026-05</a></span>
+        <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 100%"></div></div>
+        <span class="kb-stats-count">4</span>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+        </div>
+    </div>
+    <!-- ACTIVITY DETAILS :: END -->
+</div>
+
+<!-- ACTIVITY :: END -->
+<!-- PROPERTY COVERAGE :: START -->
+
+<div>
+    <section class="kb-stats-card">
+        <h2 class="kb-h2" id="stats-coverage">Property coverage</h2>
+        <p class="kb-stats-summary">26 properties; 3 set in every document. Least used: Website, in 7% of the documents.</p>
+        <button class="uk-button uk-button-default uk-button-small" type="button" data-uk-toggle="target: #stats-coverage-details">Details</button>
+    </section>
+    <!-- COVERAGE DETAILS :: START -->
+    <div id="stats-coverage-details" class="uk-modal-container" data-uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" data-uk-close aria-label="Close"></button>
+            <h3 class="kb-h3" id="stats-coverage-title">Property coverage</h3>
+            
+    <div class="uk-overflow-auto">
+    <div class="kb-table uk-overflow-auto kb-table-sticky kb-table-filter"><table class="uk-table uk-table-small uk-table-divider uk-table-middle kb-stats-table uk-table-hover uk-table-striped">
+        <thead>
+            <tr>
+<th>Property</th>
+<th>Documents</th>
+<th class="uk-text-right">Values</th>
+<th>Top values</th>
+</tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a class="kb-stats-key" href="Category.html">Category</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 100%"></div></div>
+                    <span class="kb-stats-count">14 (100%)</span>
+                </td>
+                <td class="uk-text-right">3</td>
+                <td>
+                    <a class="kb-stats-value" href="Category_Procedure.html">Procedure <span>10</span></a>
+                    <a class="kb-stats-value" href="Category_Note.html">Note <span>3</span></a>
+                    <a class="kb-stats-value" href="Category_Report.html">Report <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="DocType.html">DocType</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 100%"></div></div>
+                    <span class="kb-stats-count">14 (100%)</span>
+                </td>
+                <td class="uk-text-right">4</td>
+                <td>
+                    <a class="kb-stats-value" href="DocType_Reference.html">Reference <span>6</span></a>
+                    <a class="kb-stats-value" href="DocType_How-to_guide.html">How-to guide <span>5</span></a>
+                    <a class="kb-stats-value" href="DocType_Tutorial.html">Tutorial <span>2</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Tag.html">Tag</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 100%"></div></div>
+                    <span class="kb-stats-count">14 (100%)</span>
+                </td>
+                <td class="uk-text-right">66</td>
+                <td>
+                    <a class="kb-stats-value" href="Tag_network.html">network <span>2</span></a>
+                    <a class="kb-stats-value" href="Tag_remote.html">remote <span>2</span></a>
+                    <a class="kb-stats-value" href="Tag_agent.html">agent <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="OS.html">OS</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 93%"></div></div>
+                    <span class="kb-stats-count">13 (93%)</span>
+                </td>
+                <td class="uk-text-right">4</td>
+                <td>
+                    <a class="kb-stats-value" href="OS_Linux.html">Linux <span>11</span></a>
+                    <a class="kb-stats-value" href="OS_Unix.html">Unix <span>3</span></a>
+                    <a class="kb-stats-value" href="OS_Solaris.html">Solaris <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Scope.html">Scope</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 93%"></div></div>
+                    <span class="kb-stats-count">13 (93%)</span>
+                </td>
+                <td class="uk-text-right">6</td>
+                <td>
+                    <a class="kb-stats-value" href="Scope_Unix_Administration.html">Unix Administration <span>6</span></a>
+                    <a class="kb-stats-value" href="Scope_SAP_Basis.html">SAP Basis <span>5</span></a>
+                    <a class="kb-stats-value" href="Scope_Database_Administration.html">Database Administration <span>2</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Topic.html">Topic</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 93%"></div></div>
+                    <span class="kb-stats-count">13 (93%)</span>
+                </td>
+                <td class="uk-text-right">18</td>
+                <td>
+                    <a class="kb-stats-value" href="Topic_Troubleshooting.html">Troubleshooting <span>5</span></a>
+                    <a class="kb-stats-value" href="Topic_Monitoring.html">Monitoring <span>4</span></a>
+                    <a class="kb-stats-value" href="Topic_Administration.html">Administration <span>3</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Command.html">Command</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 86%"></div></div>
+                    <span class="kb-stats-count">12 (86%)</span>
+                </td>
+                <td class="uk-text-right">61</td>
+                <td>
+                    <a class="kb-stats-value" href="Command_find.html">find <span>3</span></a>
+                    <a class="kb-stats-value" href="Command_grep.html">grep <span>3</span></a>
+                    <a class="kb-stats-value" href="Command_ssh.html">ssh <span>3</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Product.html">Product</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 86%"></div></div>
+                    <span class="kb-stats-count">12 (86%)</span>
+                </td>
+                <td class="uk-text-right">28</td>
+                <td>
+                    <a class="kb-stats-value" href="Product_RHEL.html">RHEL <span>4</span></a>
+                    <a class="kb-stats-value" href="Product_KB4IT.html">KB4IT <span>3</span></a>
+                    <a class="kb-stats-value" href="Product_AIX.html">AIX <span>2</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Filesystem.html">Filesystem</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 64%"></div></div>
+                    <span class="kb-stats-count">9 (64%)</span>
+                </td>
+                <td class="uk-text-right">16</td>
+                <td>
+                    <a class="kb-stats-value" href="Filesystem_etc.html">/etc <span>5</span></a>
+                    <a class="kb-stats-value" href="Filesystem_etcssh.html">/etc/ssh <span>2</span></a>
+                    <a class="kb-stats-value" href="Filesystem_oracle.html">/oracle <span>2</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Author.html">Author</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 43%"></div></div>
+                    <span class="kb-stats-count">6 (43%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="Author_Tom%C3%A1s_V%C3%ADrseda.html">Tomás Vírseda <span>6</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Protocol.html">Protocol</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 43%"></div></div>
+                    <span class="kb-stats-count">6 (43%)</span>
+                </td>
+                <td class="uk-text-right">12</td>
+                <td>
+                    <a class="kb-stats-value" href="Protocol_SSH.html">SSH <span>5</span></a>
+                    <a class="kb-stats-value" href="Protocol_CPIC.html">CPIC <span>1</span></a>
+                    <a class="kb-stats-value" href="Protocol_FTP.html">FTP <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Status.html">Status</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 36%"></div></div>
+                    <span class="kb-stats-count">5 (36%)</span>
+                </td>
+                <td class="uk-text-right">2</td>
+                <td>
+                    <a class="kb-stats-value" href="Status_Released.html">Released <span>4</span></a>
+                    <a class="kb-stats-value" href="Status_Draft.html">Draft <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Filename.html">Filename</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 29%"></div></div>
+                    <span class="kb-stats-count">4 (29%)</span>
+                </td>
+                <td class="uk-text-right">6</td>
+                <td>
+                    <a class="kb-stats-value" href="Filename_etchosts.html">/etc/hosts <span>1</span></a>
+                    <a class="kb-stats-value" href="Filename_etcnsswitch.conf.html">/etc/nsswitch.conf <span>1</span></a>
+                    <a class="kb-stats-value" href="Filename_fstab.html">fstab <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Priority.html">Priority</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 29%"></div></div>
+                    <span class="kb-stats-count">4 (29%)</span>
+                </td>
+                <td class="uk-text-right">2</td>
+                <td>
+                    <a class="kb-stats-value" href="Priority_Normal.html">Normal <span>3</span></a>
+                    <a class="kb-stats-value" href="Priority_Very_high.html">Very high <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Subsystem.html">Subsystem</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 21%"></div></div>
+                    <span class="kb-stats-count">3 (21%)</span>
+                </td>
+                <td class="uk-text-right">2</td>
+                <td>
+                    <a class="kb-stats-value" href="Subsystem_Systemd.html">Systemd <span>2</span></a>
+                    <a class="kb-stats-value" href="Subsystem_LVM.html">LVM <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Team.html">Team</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 21%"></div></div>
+                    <span class="kb-stats-count">3 (21%)</span>
+                </td>
+                <td class="uk-text-right">3</td>
+                <td>
+                    <a class="kb-stats-value" href="Team_SAP.html">SAP <span>1</span></a>
+                    <a class="kb-stats-value" href="Team_SAP_Basis.html">SAP Basis <span>1</span></a>
+                    <a class="kb-stats-value" href="Team_Unix.html">Unix <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Environment.html">Environment</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 14%"></div></div>
+                    <span class="kb-stats-count">2 (14%)</span>
+                </td>
+                <td class="uk-text-right">3</td>
+                <td>
+                    <a class="kb-stats-value" href="Environment_Production.html">Production <span>2</span></a>
+                    <a class="kb-stats-value" href="Environment_Development.html">Development <span>1</span></a>
+                    <a class="kb-stats-value" href="Environment_Quality.html">Quality <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Server.html">Server</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 14%"></div></div>
+                    <span class="kb-stats-count">2 (14%)</span>
+                </td>
+                <td class="uk-text-right">7</td>
+                <td>
+                    <a class="kb-stats-value" href="Server_lxzlin01.html">lxzlin01 <span>1</span></a>
+                    <a class="kb-stats-value" href="Server_lxzlin02.html">lxzlin02 <span>1</span></a>
+                    <a class="kb-stats-value" href="Server_SAP-DEV.html">SAP-DEV <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="User.html">User</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 14%"></div></div>
+                    <span class="kb-stats-count">2 (14%)</span>
+                </td>
+                <td class="uk-text-right">2</td>
+                <td>
+                    <a class="kb-stats-value" href="User_oracle.html">oracle <span>1</span></a>
+                    <a class="kb-stats-value" href="User_sapcs.html">sapcs <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Bookmark.html">Bookmark</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="Bookmark_Yes.html">Yes <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Database.html">Database</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="Database_Oracle.html">Oracle <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="EnvVar.html">EnvVar</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="EnvVar_DISPLAY.html">$DISPLAY <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Service.html">Service</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="Service_sshd.html">sshd <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Table.html">Table</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">29</td>
+                <td>
+                    <a class="kb-stats-value" href="Table_ALL_TABLES.html">ALL_TABLES <span>1</span></a>
+                    <a class="kb-stats-value" href="Table_DATABASE_PROPERTIES.html">DATABASE_PROPERTIES <span>1</span></a>
+                    <a class="kb-stats-value" href="Table_DBA_DATA_FILES.html">DBA_DATA_FILES <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Transaction.html">Transaction</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">11</td>
+                <td>
+                    <a class="kb-stats-value" href="Transaction_DB02.html">DB02 <span>1</span></a>
+                    <a class="kb-stats-value" href="Transaction_DB04.html">DB04 <span>1</span></a>
+                    <a class="kb-stats-value" href="Transaction_RZ04.html">RZ04 <span>1</span></a>
+                </td>
+            </tr>
+            <tr>
+                <td><a class="kb-stats-key" href="Website.html">Website</a></td>
+                <td class="kb-stats-cover">
+                    <div class="kb-stats-bar-wrap"><div class="kb-stats-bar" style="width: 7%"></div></div>
+                    <span class="kb-stats-count">1 (7%)</span>
+                </td>
+                <td class="uk-text-right">1</td>
+                <td>
+                    <a class="kb-stats-value" href="Website_linuxhandbook.com.html">linuxhandbook.com <span>1</span></a>
+                </td>
+            </tr>
+        </tbody>
+    </table></div>
+    </div>
+
+        </div>
+    </div>
+    <!-- COVERAGE DETAILS :: END -->
+</div>
+
+<!-- PROPERTY COVERAGE :: END -->
+<!-- METADATA HEALTH :: START -->
+
+<div>
+    <section class="kb-stats-card">
+        <h2 class="kb-h2" id="stats-health">Metadata health</h2>
+        <p class="kb-stats-summary">7 properties used once.</p>
+        <button class="uk-button uk-button-default uk-button-small" type="button" data-uk-toggle="target: #stats-health-details">Details</button>
+    </section>
+    <!-- HEALTH DETAILS :: START -->
+    <div id="stats-health-details" class="uk-modal-container" data-uk-modal>
+        <div class="uk-modal-dialog uk-modal-body">
+            <button class="uk-modal-close-default" type="button" data-uk-close aria-label="Close"></button>
+            <h3 class="kb-h3" id="stats-health-title">Metadata health</h3>
+            
+    <div class="uk-child-width-1-3@m" data-uk-grid>
+        <!-- RARE PROPERTIES :: START -->
+        <div>
+            <h4 class="kb-h4" id="stats-rare">Properties used once</h4>
+            <ul class="kb-stats-docs">
+                <li>
+<a href="Bookmark.html">Bookmark</a> in <a href="SAP-BC-OS-LINUX.html">Linux for Basis Admins</a>
+</li>
+                <li>
+<a href="Database.html">Database</a> in <a href="SAP-BC-ORA-SQL-QUERIES.html">Useful Oracle queries for SAP Basis Administrators</a>
+</li>
+                <li>
+<a href="EnvVar.html">EnvVar</a> in <a href="X11-SSH-FORWARDING.html">How To Configure X11 Forwarding Using SSH In Linux</a>
+</li>
+                <li>
+<a href="Service.html">Service</a> in <a href="X11-SSH-FORWARDING.html">How To Configure X11 Forwarding Using SSH In Linux</a>
+</li>
+                <li>
+<a href="Table.html">Table</a> in <a href="SAP-BC-ORA-SQL-QUERIES.html">Useful Oracle queries for SAP Basis Administrators</a>
+</li>
+                <li>
+<a href="Transaction.html">Transaction</a> in <a href="SAP-BC-MONITOR-ST03-WORKLOAD-ANALYSIS.html">ST03: SAP Workload Analysis</a>
+</li>
+                <li>
+<a href="Website.html">Website</a> in <a href="LINUX-SYSTEMD-JOURNALCTL.html">How to manage Systemd journal logs</a>
+</li>
+            </ul>
+        </div>
+        <!-- RARE PROPERTIES :: END -->
+    </div>
+
+        </div>
+    </div>
+    <!-- HEALTH DETAILS :: END -->
+</div>
+
+<!-- METADATA HEALTH :: END -->
+<!-- LINKS :: START -->
+
+<div>
+    <section class="kb-stats-card">
+        <h2 class="kb-h2" id="stats-links">Links</h2>
+        <p class="kb-stats-summary">No document links to another.</p>
+    </section>
+</div>
+
+<!-- LINKS :: END -->
+</div>
+<!-- SECTIONS :: END -->
 
     </div>
     <!-- DOCUMENT BODY :: END -->
@@ -510,8 +887,8 @@
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -563,6 +940,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

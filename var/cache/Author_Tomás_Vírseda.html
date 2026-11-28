@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Author: Tom&#225;s V&#237;rseda</title>
+    <title>Author: Tomás Vírseda - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <!-- DATATABLES SETUP :: START -->
     <script class="init">
         $(document).ready(function() {
@@ -40,12 +41,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -54,10 +56,11 @@
     <!-- PRINT FOOTER :: START -->
     
     <style media="print">
-        @page { @bottom-left { content: "Author: Tom&#225;s V&#237;rseda"; } }
+        @page { @bottom-left { content: "Author: Tomás Vírseda"; } }
     </style>
     <!-- PRINT FOOTER :: END -->
 <!-- kb4it:meta -->
+<meta name="robots" content="noindex, follow">
 <meta property="og:title" content="KB4IT">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KB4IT">
@@ -93,6 +96,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -188,10 +197,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -207,24 +213,31 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
+
             <div class="kb4it-navbar-title">
                 <ul class="uk-navbar-nav">
                     <li>
-                        <a class="uk-link-toggle uk-text-primary" href="#" title="Author: Tom&#225;s V&#237;rseda"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Author: Tom&#225;s V&#237;rseda</span></a>
-
+                        <a class="uk-link-toggle uk-text-primary" href="#" title="Author: Tomás Vírseda"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Author: Tomás Vírseda</span></a>
                     </li>
                 </ul>
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -234,10 +247,10 @@
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -265,30 +278,44 @@
     <!-- PRINT HEADER :: START -->
     <!-- Shown only on paper: the document title above the contents. -->
     <div class="kb-print-header">
-        <h1 class="kb-print-doc-title">Author: Tom&#225;s V&#237;rseda</h1>
+        <h1 class="kb-print-doc-title">Author: Tomás Vírseda</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- DOCUMENT BODY :: START -->
     <div class="kb-content kb-content-md uk-margin" data-uk-lightbox="toggle: a.kb-zoom; animation: fade">
 <!-- VALUE HEADER :: START -->
 <div class="kb-kv-banner">
     <nav class="kb-kv-breadcrumb">
         <a href="properties.html">Properties</a>
-        <span class="kb-kv-sep">&#8250;</span>
+        <span class="kb-kv-sep">›</span>
         <a href="Author.html">Author</a>
-        <span class="kb-kv-sep">&#8250;</span>
-        <span class="kb-kv-current">Tom&#225;s V&#237;rseda</span>
+        <span class="kb-kv-sep">›</span>
+        <span class="kb-kv-current">Tomás Vírseda</span>
     </nav>
     <div class="kb-kv-header">
         <span class="kb-kv-key-badge">Author</span>
-        <span class="kb-kv-arrow">&#8250;</span>
-        <span class="kb-kv-value-badge">Tom&#225;s V&#237;rseda</span>
+        <span class="kb-kv-arrow">›</span>
+        <span class="kb-kv-value-badge">Tomás Vírseda</span>
         <span class="kb-kv-count">6 docs</span>
     </div>
 </div>
 <!-- VALUE HEADER :: END -->
+<!-- PROFILE CARD :: START -->
+<div class="kb-profile uk-card uk-card-default uk-card-body uk-margin">
+    <p class="kb-profile-name uk-text-lead">Tomás Vírseda</p>
+    <div class="kb-profile-actions">
+        <a class="uk-button uk-button-default uk-button-small" href="add.html#new=person&amp;title=Tom%C3%A1s%20V%C3%ADrseda">Create profile</a>
+    </div>
+</div>
+<!-- PROFILE CARD :: END -->
+
 <!-- DOCUMENTS TABLE :: START -->
 <div class="uk-container uk-overflow-auto">
 <!-- DOCUMENT LIST :: START -->
@@ -300,9 +327,6 @@
 </th>
 <th class="">
     <span class="uk-text-secondary">Category</span>
-</th>
-<th class="">
-    <span class="uk-text-secondary">Scope</span>
 </th>
 <th class="">
     <span class="uk-text-secondary">Topic</span>
@@ -319,10 +343,6 @@
 <a class="uk-link-heading" href="Category_Report.html"><span class="uk-text-left">Report</span></a>
 </td>
 <td class="">
-<a class="uk-link-heading" href="Scope_Database_Administration.html"><span class="uk-text-left">Database Administration</span></a>
-, <a class="uk-link-heading" href="Scope_SAP_Basis.html"><span class="uk-text-left">SAP Basis</span></a>
-</td>
-<td class="">
 <a class="uk-link-heading" href="Topic_Monitoring.html"><span class="uk-text-left">Monitoring</span></a>
 , <a class="uk-link-heading" href="Topic_Performance.html"><span class="uk-text-left">Performance</span></a>
 , <a class="uk-link-heading" href="Topic_Analysis.html"><span class="uk-text-left">Analysis</span></a>
@@ -335,9 +355,6 @@
 </td>
 <td class="">
 <a class="uk-link-heading" href="Category_Procedure.html"><span class="uk-text-left">Procedure</span></a>
-</td>
-<td class="">
-<a class="uk-link-heading" href="Scope_Knowledge_Management.html"><span class="uk-text-left">Knowledge Management</span></a>
 </td>
 <td class="">
 <a class="uk-link-heading" href="Topic_Documentation.html"><span class="uk-text-left">Documentation</span></a>
@@ -353,7 +370,6 @@
 <a class="uk-link-heading" href="Category_Note.html"><span class="uk-text-left">Note</span></a>
 </td>
 <td class=""></td>
-<td class=""></td>
 </tr>
 <tr>
 <td class="uk-text-small kb-dt-title">
@@ -361,10 +377,6 @@
 </td>
 <td class="">
 <a class="uk-link-heading" href="Category_Note.html"><span class="uk-text-left">Note</span></a>
-</td>
-<td class="">
-<a class="uk-link-heading" href="Scope_Unix_Administration.html"><span class="uk-text-left">Unix Administration</span></a>
-, <a class="uk-link-heading" href="Scope_SAP_Basis.html"><span class="uk-text-left">SAP Basis</span></a>
 </td>
 <td class="">
 <a class="uk-link-heading" href="Topic_Operation.html"><span class="uk-text-left">Operation</span></a>
@@ -379,10 +391,6 @@
 <a class="uk-link-heading" href="Category_Procedure.html"><span class="uk-text-left">Procedure</span></a>
 </td>
 <td class="">
-<a class="uk-link-heading" href="Scope_Linux_Administration.html"><span class="uk-text-left">Linux Administration</span></a>
-, <a class="uk-link-heading" href="Scope_SAP_Basis.html"><span class="uk-text-left">SAP Basis</span></a>
-</td>
-<td class="">
 <a class="uk-link-heading" href="Topic_Installation.html"><span class="uk-text-left">Installation</span></a>
 </td>
 </tr>
@@ -392,9 +400,6 @@
 </td>
 <td class="">
 <a class="uk-link-heading" href="Category_Procedure.html"><span class="uk-text-left">Procedure</span></a>
-</td>
-<td class="">
-<a class="uk-link-heading" href="Scope_SAP_Basis.html"><span class="uk-text-left">SAP Basis</span></a>
 </td>
 <td class="">
 <a class="uk-link-heading" href="Topic_Security.html"><span class="uk-text-left">Security</span></a>
@@ -417,8 +422,8 @@
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -470,6 +475,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

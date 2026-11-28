@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - About KB4IT</title>
+    <title>About KB4IT - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <!-- DATATABLES SETUP :: START -->
     <script class="init">
         $(document).ready(function() {
@@ -40,12 +41,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -93,6 +95,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -188,10 +196,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -207,38 +212,56 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
+
             <div class="kb4it-navbar-title">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="About KB4IT"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">About KB4IT</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- TITLE MENU CONTENTS :: START -->
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
                             <div class="uk-navbar-dropdown-nav kb4it-title-toc">
 <ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#description">Description</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#copyright">Copyright</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#what-is-kb4it">What is KB4IT?</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#screenshots">Screenshots</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#installation">Installation</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#quick-start">Quick start</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#usage">Usage</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#source-format">Source format</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#diagrams-and-formulas">Diagrams and formulas</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#configuration">Configuration</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#themes">Themes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#contributing">Contributing</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#tech-stack">Tech stack</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#known-limitations">Known limitations</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#credits">Credits</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#license">License</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#contact">Contact</a></li>
 </ul>
                             </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
                         </div>
                         <!-- TITLE MENU :: END -->
                     </li>
                 </ul>
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -248,10 +271,10 @@
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -282,16 +305,34 @@
         <h1 class="kb-print-doc-title">About KB4IT</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
         <nav class="kb-toc-nav">
             <ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#description">Description</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#copyright">Copyright</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#what-is-kb4it">What is KB4IT?</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#screenshots">Screenshots</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#installation">Installation</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#quick-start">Quick start</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#usage">Usage</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#source-format">Source format</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#diagrams-and-formulas">Diagrams and formulas</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#configuration">Configuration</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#themes">Themes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#contributing">Contributing</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#tech-stack">Tech stack</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#known-limitations">Known limitations</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#credits">Credits</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#license">License</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#contact">Contact</a></li>
 </ul>
         </nav>
     </details>
@@ -301,34 +342,476 @@
 <div hidden>
 <div id="toctitle">Contents</div>
 <ul class="sectlevel1">
-<li><a href="#description">Description</a></li>
-<li><a href="#copyright">Copyright</a></li>
+<li><a href="#what-is-kb4it">What is KB4IT?</a></li>
+<li><a href="#screenshots">Screenshots</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#source-format">Source format</a></li>
+<li><a href="#diagrams-and-formulas">Diagrams and formulas</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#themes">Themes</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#tech-stack">Tech stack</a></li>
+<li><a href="#known-limitations">Known limitations</a></li>
+<li><a href="#credits">Credits</a></li>
 <li><a href="#license">License</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
 </div>
 
+<p>This website was built with KB4IT 0.12.0+unknown.</p>
+<p>KB4IT - Turn your Markdown files into a browsable knowledge base</p>
+<p><strong>Documentation: <a href="https://t00m.github.io/KB4IT/">t00m.github.io/KB4IT</a></strong>: install, write, build, publish, themes and development notes.</p>
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
-<h2 class="kb-h2" id="description">Description</h2>
+<h2 class="kb-h2" id="what-is-kb4it">What is KB4IT?</h2>
 <div class="kb-section-body uk-container">
-<p><strong>KB4IT</strong> is a static website generator mainly for technical documentation purposes.</p>
-<p>It is based on <a href="https://commonmark.org/">Markdown</a> sources and uses the <a href="https://python-markdown.github.io/">python-markdown</a> library to convert them to HTML.</p>
-<p>This website was built using KB4IT 0.10.0+unknown</p>
-<p>For more information, visit the Git <a href="https://github.com/t00m/KB4IT">repository</a>.</p>
+<p>KB4IT is a static website generator for technical documentation. It reads a folder of Markdown (<code>.md</code>) files with a YAML frontmatter block and writes a static website where every frontmatter property becomes navigation. No database, no server-side runtime, no JavaScript framework: write in plain text, keep it in git, build the site and copy the files to any web server, or open them from disk.</p>
+<ul>
+<li>
+<strong>Markdown native</strong>: sources are plain <code>.md</code> files, rendered with <code>python-markdown</code> (<code>extra</code>, <code>admonition</code>, <code>toc</code> and <code>sane_lists</code> always on, task lists in every sample) plus any extension you enable in <code>repo.json</code>.</li>
+<li>
+<strong>Property-driven navigation</strong>: every property (<code>Author</code>, <code>Category</code>, <code>Tag</code>, ...) gets an index page and a page per value, built automatically.</li>
+<li>
+<strong>Incremental builds</strong>: only the documents that changed, and the index pages that list them, are compiled again.</li>
+<li>
+<strong>Live preview</strong>: <code>kb4it serve</code> rebuilds the site when you save and reloads the page in the browser.</li>
+<li>
+<strong>Full-text search</strong> in the browser, with no server, also when you open the site from disk.</li>
+<li>
+<strong>Diagrams and formulas</strong>: a <code>mermaid</code> code block becomes a diagram, <code>$...$</code> and <code>$$...$$</code> become formulas. Mermaid and KaTeX ship with KB4IT, so they work offline.</li>
+<li>
+<strong>Ready to publish</strong>: a favicon, a 404 page and schema.org structured data in every site; <code>sitemap.xml</code>, <code>robots.txt</code>, an Atom feed, Open Graph tags and canonical links once you set <code>site_url</code>.</li>
+<li>
+<strong>Links you can trust</strong>: every document lists the documents that link to it, and <code>kb4it verify</code> reports broken links and anchors.</li>
+<li>
+<strong>Author profiles</strong>: a <code>PROFILE-&lt;name&gt;.md</code> file describes a person, shown on the page of everything they wrote.</li>
+<li>
+<strong>Write in the browser</strong>: the Add page, on by default in techdoc, is an offline Markdown editor that completes your properties, checks the frontmatter and saves the file.</li>
+<li>
+<strong>Yours to adjust</strong>: replace one template per site, add your own CSS or scripts, or run Python hooks during the build.</li>
+<li>
+<strong>Four themes</strong>: <code>techdoc</code>, <code>blog</code>, <code>bookshelf</code> and <code>apphelp</code>, plus your own themes under <code>~/.kb4it/opt/resources/themes/</code>.</li>
+<li>
+<strong>Terminal interface</strong>: run <code>kb4it</code> with no arguments to create, build, explore and preview your projects from one screen.</li>
+</ul>
 </div>
 </div>
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
-<h2 class="kb-h2" id="copyright">Copyright</h2>
+<h2 class="kb-h2" id="screenshots">Screenshots</h2>
 <div class="kb-section-body uk-container">
-<p>Copyright (C) 2019-2026 Tom&#225;s V&#237;rseda</p>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
+<thead>
+<tr>
+<th>techdoc</th>
+<th>blog</th>
+<th>bookshelf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://t00m.github.io/KB4IT/resources/images/techdoc.webp"><img alt="techdoc dashboard" src="https://t00m.github.io/KB4IT/resources/images/techdoc.webp"></a></td>
+<td><a href="https://t00m.github.io/KB4IT/resources/images/blog.webp"><img alt="blog home page" src="https://t00m.github.io/KB4IT/resources/images/blog.webp"></a></td>
+<td><a href="https://t00m.github.io/KB4IT/resources/images/bookshelf.webp"><img alt="bookshelf library" src="https://t00m.github.io/KB4IT/resources/images/bookshelf.webp"></a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><a href="https://t00m.github.io/KB4IT/gallery.html">More screenshots</a></strong>: document pages, property pages, the apphelp theme and the terminal interface.</p>
+<p>Live sites built with KB4IT: <a href="https://t00m.github.io/techdoc/index.html">techdoc</a>, <a href="https://t00m.github.io/blog/index.html">blog</a>, and <a href="https://t00m.github.io/KB4IT/">this help</a> (apphelp).</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="prerequisites">Prerequisites</h2>
+<div class="kb-section-body uk-container">
+<ul>
+<li>GNU/Linux, macOS 13 or newer, or Windows 10 or 11.</li>
+<li>Python 3.11 to 3.15 (CI tests 3.11, 3.13, 3.14 and 3.15 on all three systems). uv can install Python for you.</li>
+<li>Everything else is installed with KB4IT: Mako, Markdown, PyMdown Extensions, PyYAML, Pygments, lxml, Pillow, Rich, Textual and argcomplete (plus tzdata on Windows).</li>
+</ul>
+<p>The container image and the Linux packages need no Python setup of your own.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="installation">Installation</h2>
+<div class="kb-section-body uk-container">
+<p><strong>uv</strong> (recommended). On GNU/Linux and macOS:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh    # only if you do not have uv yet (or: brew install uv)
+uv tool install KB4IT
+</code></pre>
+</div>
+<p>On Windows, in PowerShell:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">powershell</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-powershell">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+uv tool install KB4IT
+</code></pre>
+</div>
+<p><strong>pipx</strong> or <strong>pip</strong>:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">pipx install KB4IT
+pip install --user KB4IT
+</code></pre>
+</div>
+<p><strong>Extras</strong>: <code>KB4IT[extras]</code> adds <a href="https://nh3.readthedocs.io/">nh3</a>, which cleans raw HTML out of documents when <code>markdown.sanitize</code> is on:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">uv tool install "KB4IT[extras]"
+</code></pre>
+</div>
+<p><strong>Container</strong> (Docker or Podman, amd64 and arm64), run from the folder of your knowledge base:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">docker run --rm -v "$PWD:/work" --user "$(id -u):$(id -g)" ghcr.io/t00m/kb4it build config/repo.json
+</code></pre>
+</div>
+<p><strong>Linux packages</strong>: each <a href="https://github.com/t00m/KB4IT/releases">release</a> has a <code>.deb</code> (Debian 12+, Ubuntu 24.04+) and an <code>.rpm</code> (Fedora, RHEL 9+) for x86_64 and aarch64. They install without internet access:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">sudo apt install ./kb4it_X.Y.Z_amd64.deb      # or: sudo dnf install ./kb4it-X.Y.Z-1.x86_64.rpm
+</code></pre>
+</div>
+<p><strong>GitHub Action</strong>: <code>uses: t00m/KB4IT@vX.Y.Z</code> builds a site in a workflow; see <a href="https://t00m.github.io/KB4IT/reference-github-action.html">the action reference</a>.</p>
+<p><strong>From source</strong>: the source installer builds the same wheel as a release, with the offline help and the build stamp, installs it with uv, pipx or a virtual environment, and checks the result:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">git clone https://github.com/t00m/KB4IT &amp;&amp; cd KB4IT
+scripts/install/local/install_kb4it_from_source.sh
+</code></pre>
+</div>
+<p>Check any installation with <code>kb4it --version</code> and <code>kb4it doctor</code>. More options, upgrades and removal: <a href="https://t00m.github.io/KB4IT/howto-install.html">Install KB4IT</a>.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="quick-start">Quick start</h2>
+<div class="kb-section-body uk-container">
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">kb4it create techdoc ~/mykb                 # 1. a new knowledge base from the techdoc theme
+                                            # 2. put your .md files in ~/mykb/source/
+kb4it serve ~/mykb/config/repo.json         # 3. build, serve at http://127.0.0.1:8642/, rebuild when you save
+kb4it build ~/mykb/config/repo.json         # 4. write the final site to ~/mykb/target/
+</code></pre>
+</div>
+<p><code>~/mykb/target/</code> is ready to copy to any web server. To start from another theme, use <code>blog</code>, <code>bookshelf</code> or <code>apphelp</code>; <code>kb4it apps &lt;theme&gt;</code> lists the sample apps of a theme (<code>kb4it create techdoc sapbasis ~/mykb</code>).</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="usage">Usage</h2>
+<div class="kb-section-body uk-container">
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">kb4it create &lt;theme&gt; [&lt;app&gt;] &lt;repo_path&gt;  # new knowledge base (--index yes|no: may search engines index it)
+kb4it serve &lt;config&gt;                      # build, serve on 127.0.0.1:8642, rebuild on change (--port, --host, --open, ...)
+kb4it build &lt;config&gt;                      # build the site, incremental (-f/--force: everything; --trace: timings); &lt;config&gt; can be an id
+kb4it verify &lt;config&gt;                     # check documents, links and theme rules without building
+kb4it info &lt;config&gt;                       # show the main settings
+kb4it themes                              # list the installed themes, with version, fingerprint, folder and active copy
+kb4it install-theme &lt;zip or https URL&gt;    # install a theme for yourself; replaces your copy with the same id
+kb4it uninstall-theme &lt;id&gt;                # remove a theme you installed
+kb4it apps &lt;theme&gt;                        # list the sample apps of a theme
+kb4it projects                            # list your knowledge bases and their ids
+kb4it import &lt;config&gt; --id &lt;id&gt;           # add a knowledge base you already have, with a short id
+kb4it search &lt;text&gt; [-p &lt;id&gt;]             # find text in the sources: path:line: text
+kb4it keys &lt;id&gt; [&lt;key&gt; [&lt;value&gt;]]         # list properties, values or the documents with a value
+kb4it delete &lt;id&gt; [--files]               # remove from the list; --files also deletes the folder
+kb4it doctor                              # show the build, Python, paths and themes; exit 1 if something bundled is missing
+kb4it help                                # open the offline help (--url: print the online address)
+kb4it --version                           # show the build version and the commit it was built from
+</code></pre>
+</div>
+<p><code>&lt;config&gt;</code> is the path of <code>config/repo.json</code>. Every command and option, and the exit status: <a href="https://t00m.github.io/KB4IT/reference-command-line.html">Command line</a>.</p>
+<p>A knowledge base is a few folders and a config file:</p>
+<div class="kb-code">
+<div class="kb-code-bar"><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button></div>
+<pre><code>mykb/
+├── config/
+│   └── repo.json       # title, theme, source, target, ...
+├── source/             # your .md files
+├── target/             # the generated website
+├── overrides/          # optional: your own templates and static files
+├── hooks/              # optional: Python build hooks
+└── var/                # build cache and logs; safe to delete
+</code></pre>
+</div>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="source-format">Source format</h2>
+<div class="kb-section-body uk-container">
+<p>A KB4IT document is a Markdown file that starts with a YAML frontmatter block. The title is the first <code>#</code> heading, not a frontmatter key.</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-markdown">---
+Author: Ann Lopez
+Category: Procedure
+Date: 2026-05-19
+DocType: How-to guide
+OS: Linux
+Tag: backup, housekeeping
+---
+
+# Daily backup runbook
+
+## Procedure
+
+1. ...
+</code></pre>
+</div>
+<p>Values are text or comma-separated lists. Property names are case-sensitive and singular (<code>Tag</code>, <code>Product</code>, <code>OS</code>). See <a href="https://t00m.github.io/KB4IT/reference-document-format.html">Document format</a>.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="diagrams-and-formulas">Diagrams and formulas</h2>
+<div class="kb-section-body uk-container">
+<p>Write the diagram source in a <code>mermaid</code> code block, and TeX between dollar signs:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-markdown">```mermaid
+flowchart LR
+    A[Markdown files] --&gt; B(kb4it build) --&gt; C[Website]
+```
+
+The area of a circle is $A = \pi r^2$.
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+</code></pre>
+</div>
+<p>GitHub renders the same syntax, so this is what readers see:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">text</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-text">flowchart LR
+    A[Markdown files] --&gt; B(kb4it build) --&gt; C[Website]
+</code></pre>
+</div>
+<p>The area of a circle is $A = \pi r^2$.</p>
+<p>$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$</p>
+<p>Code blocks and inline code are never touched. To write a dollar sign as text, use <code>\$</code>. More examples: the <a href="https://t00m.github.io/KB4IT/reference-diagrams-formulas.html">diagram and formula gallery</a>.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="configuration">Configuration</h2>
+<div class="kb-section-body uk-container">
+<p>A minimal <code>config/repo.json</code> needs four keys:</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">json</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-json">{
+  "title":  "My Knowledge Base",
+  "theme":  "techdoc",
+  "source": "source",
+  "target": "target"
+}
+</code></pre>
+</div>
+<ul>
+<li>
+<code>title</code>: site title, shown in the header and the browser tab.</li>
+<li>
+<code>theme</code>: <code>techdoc</code>, <code>blog</code>, <code>bookshelf</code>, <code>apphelp</code> or the name of your own theme.</li>
+<li>
+<code>source</code>, <code>target</code>: the folder with the <code>.md</code> files and the folder the website is written to. <code>kb4it create</code> writes absolute paths; relative paths are read from the knowledge base folder, which suits a knowledge base kept in git or built in CI.</li>
+</ul>
+<p>The most used optional keys:</p>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>tagline</code>, <code>logo</code>, <code>logo_alt</code>
+</td>
+<td>Subtitle, and the logo (also the favicon) with its text</td>
+</tr>
+<tr>
+<td><code>site_url</code></td>
+<td>Public address of the site; turns on <code>sitemap.xml</code>, the feed and canonical links</td>
+</tr>
+<tr>
+<td><code>seo</code></td>
+<td>Language, structured data and whether search engines may index the site (<code>"index": true</code> or <code>false</code>)</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>More python-markdown extensions, build-time highlighting with Pygments, <code>sanitize</code>
+</td>
+</tr>
+<tr>
+<td>
+<code>search</code>, <code>editor</code>, <code>backlinks</code>, <code>sitemap</code>, <code>feed</code>
+</td>
+<td>Turn the search, the Add page, the "Linked from" list, the sitemap and the Atom feed on or off</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>Which properties have profiles (default: <code>Author</code> as a person)</td>
+</tr>
+<tr>
+<td>
+<code>timezone</code>, <code>dates</code>
+</td>
+<td>Time zone of dates without an offset, and more properties read as dates</td>
+</tr>
+<tr>
+<td>
+<code>ignored_keys</code>, <code>hidden_properties</code>
+</td>
+<td>Properties without pages, and properties left out of the properties page and menu</td>
+</tr>
+<tr>
+<td>
+<code>overrides</code>, <code>hooks</code>, <code>theme_path</code>
+</td>
+<td>Your own templates and static files, Python build hooks, a theme from a folder</td>
+</tr>
+<tr>
+<td>
+<code>workers</code>, <code>force</code>, <code>fail_on_invalid</code>, <code>publish_sources</code>
+</td>
+<td>Build behaviour</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every key, with its values and default: <a href="https://t00m.github.io/KB4IT/reference-repo-json.html">Repository settings</a>. Each theme adds its own: see the theme reference pages.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="themes">Themes</h2>
+<div class="kb-section-body uk-container">
+<ul>
+<li>
+<strong>techdoc</strong>: technical documentation, runbooks and IT records. Dashboard, document tables, events calendar, quality score, gallery and diagrams pages, Add page.</li>
+<li>
+<strong>blog</strong>: chronological posts with tags and categories, full-text search and an Atom feed.</li>
+<li>
+<strong>bookshelf</strong>: study companion organised as books, parts and chapters, with reading progress and search.</li>
+<li>
+<strong>apphelp</strong>: help site for an application. Works from <code>file://</code>, from a GitHub Pages subpath and embedded in the app; strict metadata, offline search, help ids and versioned help. This help is built with it.</li>
+</ul>
+<p>All themes draw diagrams and formulas, put a favicon in every page and show the documents that link to each page. To change one template of a theme, use the <code>overrides/</code> folder; to make your own theme, see <a href="https://t00m.github.io/KB4IT/howto-create-theme.html">Make your own theme</a>.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="contributing">Contributing</h2>
+<div class="kb-section-body uk-container">
+<p>Contributions are welcome: bug reports with a small knowledge base that shows the problem, themes, documentation and performance work. Open an issue before starting a large change.</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">bash</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-bash">git clone https://github.com/t00m/KB4IT &amp;&amp; cd KB4IT
+scripts/install/local/install_kb4it_from_source.sh --allow-dirty   # install your working tree
+./scripts/devel/test.sh                                            # the tests; on Windows, from Git Bash
+./scripts/devel/check_themes.sh                                    # every theme builds with no warning
+</code></pre>
+</div>
+<ul>
+<li><a href="https://t00m.github.io/KB4IT/dev-setup.html">Set up a development copy</a></li>
+<li><a href="https://t00m.github.io/KB4IT/dev-architecture.html">How KB4IT is built</a></li>
+<li><a href="https://t00m.github.io/KB4IT/dev-help.html">Write the help</a></li>
+<li><a href="https://t00m.github.io/KB4IT/dev-release.html">Make a release</a></li>
+</ul>
+<p>CI runs the tests and a build of every theme on GNU/Linux, macOS and Windows with Python 3.11, 3.13, 3.14 and 3.15.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="tech-stack">Tech stack</h2>
+<div class="kb-section-body uk-container">
+<ul>
+<li>
+<strong>Build</strong>: Python, python-markdown and pymdown-extensions, Mako templates, PyYAML, Pygments, lxml, Pillow (techdoc gallery thumbnails), nh3 (optional HTML sanitizing). Packaged with Poetry.</li>
+<li>
+<strong>Output</strong>: static HTML, CSS and JavaScript. UIkit in the bundled themes, Mermaid and KaTeX, a vanilla JavaScript search engine and a CodeMirror 6 editor, all shipped with KB4IT and loaded from disk.</li>
+<li>
+<strong>Terminal</strong>: Rich and Textual.</li>
+<li>
+<strong>Development</strong>: pytest, Playwright with Chromium, mypy in strict mode on the annotated modules, the Nu HTML Checker, GitHub Actions.</li>
+</ul>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="known-limitations">Known limitations</h2>
+<div class="kb-section-body uk-container">
+<ul>
+<li>No multilingual sites yet.</li>
+<li>No image processing (resizing, minification), apart from the techdoc gallery thumbnails.</li>
+<li>The Add page saves the file on your computer; there is no server-side editing.</li>
+<li>The Python API is still evolving; minor releases may change internals.</li>
+</ul>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="credits">Credits</h2>
+<div class="kb-section-body uk-container">
+<ul>
+<li>
+<a href="https://www.python.org/">Python</a>, the language KB4IT is written in.</li>
+<li>
+<a href="https://python-markdown.github.io/">python-markdown</a>, Markdown to HTML.</li>
+<li>
+<a href="https://www.makotemplates.org/">Mako</a>, templates.</li>
+<li>
+<a href="https://pygments.org/">Pygments</a>, code highlighting.</li>
+<li>
+<a href="https://mermaid.js.org/">Mermaid</a>, diagrams.</li>
+<li>
+<a href="https://katex.org/">KaTeX</a>, formulas.</li>
+<li>
+<a href="https://getuikit.com">UIkit</a>, the front-end framework of the bundled themes.</li>
+<li>
+<a href="https://codemirror.net/">CodeMirror</a>, the editor of the Add page.</li>
+<li>
+<a href="https://www.geany.org/">Geany</a>, the editor used to build KB4IT.</li>
+</ul>
 </div>
 </div>
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="license">License</h2>
 <div class="kb-section-body uk-container">
-<p>The code is licensed under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0.en.html">GPL v3</a>.</p>
-<blockquote>
-<p>You're free to <strong>grab</strong>, <strong>extend</strong>, <strong>improve</strong> and <strong>fork</strong> the code as you want as long as it stays as GPLv3.</p>
-</blockquote>
+<p>KB4IT is released under the <a href="https://github.com/t00m/KB4IT/blob/master/LICENSE">GNU GPL v3 or later</a>.</p>
+</div>
+</div>
+<div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
+<h2 class="kb-h2" id="contact">Contact</h2>
+<div class="kb-section-body uk-container">
+<p>Tomás Vírseda (aka <strong>t00m</strong>), tomasvirseda@gmail.com</p>
+<p>If KB4IT is useful to you, star the repository: it helps decide where to spend time. Issues, ideas and pull requests are welcome.</p>
 </div>
 </div>
     </div>
@@ -341,8 +824,8 @@
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -394,6 +877,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

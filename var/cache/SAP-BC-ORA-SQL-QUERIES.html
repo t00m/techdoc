@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Useful Oracle queries for SAP Basis Administrators</title>
+    <title>Useful Oracle queries for SAP Basis Administrators - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <script defer src="quality-index.js"></script>
     <script defer src="resources/themes/techdoc/framework/kb4it/js/quality.js"></script>
     <!-- DATATABLES SETUP :: START -->
@@ -42,12 +43,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -64,8 +66,27 @@
 <meta property="og:title" content="Useful Oracle queries for SAP Basis Administrators">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KB4IT">
+<meta property="article:published_time" content="2026-05-06">
+<meta property="article:modified_time" content="2026-11-28T10:27:41+01:00">
+<meta property="article:section" content="Note">
+<meta property="article:tag" content="autoextend">
+<meta property="article:tag" content="datafile">
+<meta property="article:tag" content="discovery">
+<meta property="article:tag" content="growth">
+<meta property="article:tag" content="tracking">
+<meta property="article:tag" content="locking">
+<meta property="article:tag" content="segment">
+<meta property="article:tag" content="undo">
+<meta property="article:tag" content="group">
+<meta property="article:tag" content="instance">
+<meta property="article:tag" content="query">
+<meta property="article:tag" content="redolog">
+<meta property="article:tag" content="size">
+<meta property="article:tag" content="table">
+<meta property="article:tag" content="tablespace">
 <meta property="og:description" content="This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks…">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Useful Oracle queries for SAP Basis Administrators", "name": "Useful Oracle queries for SAP Basis Administrators", "description": "This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks…", "inLanguage": "en", "datePublished": "2026-05-06", "dateModified": "2026-11-28T10:27:41+01:00", "learningResourceType": "Reference", "keywords": "autoextend, datafile, discovery, growth, tracking, locking, segment, undo, group, instance, query, redolog, size, table, tablespace", "about": [{"@type": "Thing", "name": "Administration"}, {"@type": "Thing", "name": "Archiving"}, {"@type": "Thing", "name": "Housekeeping"}, {"@type": "Thing", "name": "Maintenance"}, {"@type": "Thing", "name": "Monitoring"}, {"@type": "Thing", "name": "Performance"}, {"@type": "Thing", "name": "User"}], "genre": "Note", "audience": {"@type": "Audience", "audienceType": "Database Administration"}, "mentions": [{"@type": "SoftwareApplication", "name": "AIX"}, {"@type": "SoftwareApplication", "name": "SQLPlus"}, {"@type": "SoftwareApplication", "name": "RHEL"}, {"@type": "SoftwareApplication", "name": "Linux"}, {"@type": "SoftwareApplication", "name": "Unix"}, {"@type": "SoftwareApplication", "name": "Oracle"}], "creativeWorkStatus": "Released"}]}</script>
 <link rel="icon" href="resources/themes/techdoc/images/logo.svg">
 <!-- /kb4it:meta -->
 </head>
@@ -97,6 +118,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -192,10 +219,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -211,19 +235,143 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
-            <div class="kb4it-navbar-title">
+
+            <div class="kb4it-navbar-title kb4it-has-actions">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Useful Oracle queries for SAP Basis Administrators"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Useful Oracle queries for SAP Basis Administrators</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- PAGE ACTIONS :: START -->
-                            <div class="kb4it-page-actions noprint">
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
+                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
+<ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites-and-setup">Prerequisites and Setup</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#configuration">Configuration</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#common-format-variables">Common Format Variables</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#database">Database</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-oracle-database-version">Show Oracle Database version</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-details">Show database details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-size">Show database size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#show-oracle-instant-client-version">Show Oracle Instant Client Version</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#installed-components-in-database">Installed components in Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#instance">Instance</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-instance-details">Show database instance details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#monitor-instance-status-of-oracle">Monitor instance status of oracle</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#db-schema-for-sdb">DB Schema for SDB</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tablespaces">Tablespaces</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-tablespaces-details">Show tablespaces details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles-for-tablespace">List of datafiles for tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-being-used-by-tablespace">Find tables being used by tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-autoextend">Check autoextend</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-what-is-the-retention-period-for-psapundo-tablespace">Check what is the retention period for PSAPUNDO tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-total-used-and-free-space-for-tablespaces">Get total, used and free space for tablespaces</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#psaptemp">PSAPTEMP</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tables">Tables</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size">Get table size</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#users">Users</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-users">Show database users</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#to-see-all-user-who-were-locked-by-the-system-admin">To see all user who were locked by the system admin</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-users">List of users</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#unlock-user-account">(Un)lock user account</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#create-user">Create user</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#delete-sap-user-or-another-user">Delete SAP* user (or another user)</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#password-complexity">Password complexity</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#activate-complexity-in-profiles">Activate complexity in profiles:</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#deativate-complexity-in-profiles">Deativate complexity in profiles:</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#datafiles">Datafiles</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-datafiles">Check datafiles</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles">List of datafiles</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#resize-datafile-until-size">Resize datafile until size</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#redologs">Redologs</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group">List of redologs groups and files belonging to each group</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups">Active Redolog groups</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details">Check the online redolog files details</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#redologs_1">Redologs</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group_1">List of redologs groups and files belonging to each group</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups_1">Active Redolog groups</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details_1">Check the online redolog files details</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#table-size-analysis">Table Size Analysis</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-single-table-size">Get single table size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size-from-user_segments">Get table size from USER_SEGMENTS</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#size-multiple-specific-tables-with-their-indexes">Size multiple specific tables with their indexes</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#segment-growth-and-historical-analysis">Segment Growth and Historical Analysis</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#table-size-over-last-30-days">Table size over last 30 days</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-growth-tracking-with-object-types">Detailed growth tracking with object types</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#daily-space-delta-growth-rate-with-current-total-size">Daily space delta (growth rate) with current total size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#simplified-daily-growth-without-current-size-lookup">Simplified daily growth without current size lookup</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#sap-queries">SAP Queries</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#system-in-upgrade-enable-imports">System in upgrade — enable imports</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#brbackup-error-clear-lock">BRBACKUP error — clear lock</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#instance-management">Instance Management</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-instance-startup-time">Show instance startup time</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tablespace-capacity-and-free-space">Tablespace Capacity and Free Space</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-tablespace-usage-permanent-and-temporary">Detailed tablespace usage (permanent and temporary)</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#discovery-queries">Discovery Queries</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-matching-a-name-pattern">Find tables matching a name pattern</a></li>
+</ul>
+</li>
+</ul>
+                            </div>
+                        </div>
+                        <!-- TITLE MENU :: END -->
+                    </li>
+                </ul>
+                <!-- PAGE ACTIONS :: START -->
+                <!-- Always visible: one row of icons under the title. -->
+                <div class="kb4it-page-actions noprint">
         <!-- EDIT BUTTON :: START -->
         <a class="kb4it-page-action" data-uk-tooltip="title: Edit document" aria-label="Edit document" href="https://github.com/t00m/techdoc/edit/main/source/SAP-BC-ORA-SQL-QUERIES.md" target="_blank"><span data-uk-icon="pencil"></span></a>
         <!-- EDIT BUTTON :: END -->
+        <!-- EDITOR BUTTON :: START -->
+        <a class="kb4it-page-action" href="add.html" data-kb-edit="SAP-BC-ORA-SQL-QUERIES.md" data-uk-tooltip="title: Edit in the editor" aria-label="Edit in the editor"><span data-uk-icon="file-edit"></span></a>
+        <!-- EDITOR BUTTON :: END -->
         <!-- PROPERTIES BUTTON :: START -->
         <a class="kb4it-page-action" href="#kb-info-details" data-uk-tooltip="title: Document properties" aria-label="Document properties"><span data-uk-icon="icon: hashtag; ratio: 1.0;"></span></a>
         <!-- PROPERTIES BUTTON :: END -->
@@ -238,7 +386,7 @@
                     <div class="uk-grid-collapse uk-child-width-expand@s uk-flex-middle" data-uk-grid>
                         <div class="uk-padding-large uk-background-muted">
                             <div class="uk-text-lead uk-text-center uk-text-danger">Source</div>
-                            <div class="uk-text-lead">SAP-BC-ORA-SQL-QUERIES.md&#160;<a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
+                            <div class="uk-text-lead">SAP-BC-ORA-SQL-QUERIES.md <a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
 </div>
                             <div class=""><textarea id="source-code" class="uk-width-1-1 uk-height-viewport">---
 Category: Note
@@ -263,7 +411,7 @@ User: oracle
 
 ## Overview
 
-This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks including instance and database monitoring, tablespace and datafile management, table and index analysis, user and security management, and growth trend analysis using Oracle&#8217;s Automatic Workload Repository (AWR).
+This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks including instance and database monitoring, tablespace and datafile management, table and index analysis, user and security management, and growth trend analysis using Oracle’s Automatic Workload Repository (AWR).
 
 All queries should work in any Oracle 10g+ instance with SAP schema (`SAPSR3` owner). Queries use standard Oracle data dictionary views and dynamic performance views.
 
@@ -290,7 +438,7 @@ SPOOL &lt;filename&gt;    -- Optional: redirect output to file
 SPOOL OFF
 ```
 
-For detailed formatting options, see the [SQL*Plus User&#8217;s Guide and Reference](http://docs.oracle.com/cd/B19306_01/server.102/b14357/ch12040.htm).
+For detailed formatting options, see the [SQL*Plus User’s Guide and Reference](http://docs.oracle.com/cd/B19306_01/server.102/b14357/ch12040.htm).
 
 ### Common Format Variables
 
@@ -324,10 +472,10 @@ FROM v$version;
 
 ```
 BANNER
-Oracle Database 11g Enterprise Edition Release 11.2.0.3.0 &#8211; 64bit Production
-PL/SQL Release 11.2.0.3.0 &#8211; Production CORE    11.2.0.3.0      Production
-TNS for IBM/AIX RISC System/6000: Version 11.2.0.3.0 &#8211; Production
-NLSRTL Version 11.2.0.3.0 &#8211; Production
+Oracle Database 11g Enterprise Edition Release 11.2.0.3.0 – 64bit Production
+PL/SQL Release 11.2.0.3.0 – Production CORE    11.2.0.3.0      Production
+TNS for IBM/AIX RISC System/6000: Version 11.2.0.3.0 – Production
+NLSRTL Version 11.2.0.3.0 – Production
 ```
 
 ### Show database details
@@ -761,7 +909,7 @@ WHERE TABLESPACE_NAME LIKE '%&lt;TABLESPACE_NAME&gt;%';
 
 ```
 Datafile                                          Size(MB)
-[&#8230;]
+[…]
 /oracle/SDB/sapdata9/sr3731_3/sr3731.data3           20000
 /oracle/SDB/sapdata9/sr3731_4/sr3731.data4           20000
 /oracle/SDB/sapdata9/sr3731_5/sr3731.data5           20000
@@ -965,7 +1113,7 @@ GROUP BY segment_name;
 
 **Parameters**
 
-* `&amp;TABLE_NAME` &#8212; table name (case-insensitive; will be converted to uppercase)
+* `&amp;TABLE_NAME` — table name (case-insensitive; will be converted to uppercase)
 
 **Example**
 
@@ -1035,9 +1183,9 @@ ORDER BY segment_type, bytes DESC;
 
 ## Segment Growth and Historical Analysis
 
-This section provides queries using Oracle&#8217;s Automatic Workload Repository (AWR) to track segment growth over time.
+This section provides queries using Oracle’s Automatic Workload Repository (AWR) to track segment growth over time.
 
-&gt; **&#10071; IMPORTANT**\
+&gt; **❗ IMPORTANT**\
 AWR must be enabled and retention set appropriately. Growth queries require at least two snapshots spanning your target time period.
 
 ### Table size over last 30 days
@@ -1175,13 +1323,13 @@ SPOOL OFF
 
 **Parameters**
 
-* `TO_TIMESTAMP('17-JAN-2026', 'DD-MON-RRRR')` &#8212; start of date range (adjust as needed)
-* `TO_TIMESTAMP('21-JAN-2026', 'DD-MON-RRRR')` &#8212; end of date range (adjust as needed)
+* `TO_TIMESTAMP('17-JAN-2026', 'DD-MON-RRRR')` — start of date range (adjust as needed)
+* `TO_TIMESTAMP('21-JAN-2026', 'DD-MON-RRRR')` — end of date range (adjust as needed)
 
 **Output Interpretation**
 
-* `block_increase_mbytes` &#8212; daily growth (positive = growing, negative = shrinking)
-* `total_size_mb` &#8212; current size from live dictionary (snapshot of today&#8217;s allocation)
+* `block_increase_mbytes` — daily growth (positive = growing, negative = shrinking)
+* `total_size_mb` — current size from live dictionary (snapshot of today’s allocation)
 
 ### Simplified daily growth without current size lookup
 
@@ -1242,7 +1390,7 @@ SPOOL OFF
 
 ## SAP Queries
 
-### System in upgrade &#8212; enable imports
+### System in upgrade — enable imports
 
 When the system is marked as being in upgrade and you need to enable imports:
 
@@ -1251,10 +1399,10 @@ UPDATE SAPSR3.uvers SET PUTSTATUS='+';
 COMMIT;
 ```
 
-**&#9888;&#65039; WARNING**\
+**⚠️ WARNING**\
 Only execute this if you intend to allow imports during a system upgrade.
 
-### BRBACKUP error &#8212; clear lock
+### BRBACKUP error — clear lock
 
 If BRBACKUP reports it is currently running or was killed:
 
@@ -1392,7 +1540,7 @@ ORDER BY owner, table_name;
 
 **Parameters**
 
-* `LIKE 'PNR%'` &#8212; adjust pattern as needed (% = wildcard)
+* `LIKE 'PNR%'` — adjust pattern as needed (% = wildcard)
 
 **Output**
 
@@ -1409,141 +1557,32 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 
 
 
-                            </div>
-                            <!-- PAGE ACTIONS :: END -->
-                            <!-- TITLE MENU CONTENTS :: START -->
-                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
-<ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites-and-setup">Prerequisites and Setup</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#configuration">Configuration</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#common-format-variables">Common Format Variables</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#database">Database</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-oracle-database-version">Show Oracle Database version</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-details">Show database details</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-size">Show database size</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#show-oracle-instant-client-version">Show Oracle Instant Client Version</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#installed-components-in-database">Installed components in Database</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#instance">Instance</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-instance-details">Show database instance details</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#monitor-instance-status-of-oracle">Monitor instance status of oracle</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#db-schema-for-sdb">DB Schema for SDB</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#tablespaces">Tablespaces</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-tablespaces-details">Show tablespaces details</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles-for-tablespace">List of datafiles for tablespace</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-being-used-by-tablespace">Find tables being used by tablespace</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-autoextend">Check autoextend</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-what-is-the-retention-period-for-psapundo-tablespace">Check what is the retention period for PSAPUNDO tablespace</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-total-used-and-free-space-for-tablespaces">Get total, used and free space for tablespaces</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#psaptemp">PSAPTEMP</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#tables">Tables</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size">Get table size</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#users">Users</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-users">Show database users</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#to-see-all-user-who-were-locked-by-the-system-admin">To see all user who were locked by the system admin</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-users">List of users</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#unlock-user-account">(Un)lock user account</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#create-user">Create user</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#delete-sap-user-or-another-user">Delete SAP* user (or another user)</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#password-complexity">Password complexity</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#activate-complexity-in-profiles">Activate complexity in profiles:</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#deativate-complexity-in-profiles">Deativate complexity in profiles:</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#datafiles">Datafiles</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-datafiles">Check datafiles</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles">List of datafiles</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#resize-datafile-until-size">Resize datafile until size</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#redologs">Redologs</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group">List of redologs groups and files belonging to each group</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups">Active Redolog groups</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details">Check the online redolog files details</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#redologs_1">Redologs</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group_1">List of redologs groups and files belonging to each group</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups_1">Active Redolog groups</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details_1">Check the online redolog files details</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#table-size-analysis">Table Size Analysis</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-single-table-size">Get single table size</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size-from-user_segments">Get table size from USER_SEGMENTS</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#size-multiple-specific-tables-with-their-indexes">Size multiple specific tables with their indexes</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#segment-growth-and-historical-analysis">Segment Growth and Historical Analysis</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#table-size-over-last-30-days">Table size over last 30 days</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-growth-tracking-with-object-types">Detailed growth tracking with object types</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#daily-space-delta-growth-rate-with-current-total-size">Daily space delta (growth rate) with current total size</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#simplified-daily-growth-without-current-size-lookup">Simplified daily growth without current size lookup</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#sap-queries">SAP Queries</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#system-in-upgrade-enable-imports">System in upgrade &#8212; enable imports</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#brbackup-error-clear-lock">BRBACKUP error &#8212; clear lock</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#instance-management">Instance Management</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-instance-startup-time">Show instance startup time</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#tablespace-capacity-and-free-space">Tablespace Capacity and Free Space</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-tablespace-usage-permanent-and-temporary">Detailed tablespace usage (permanent and temporary)</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#discovery-queries">Discovery Queries</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-matching-a-name-pattern">Find tables matching a name pattern</a></li>
-</ul>
-</li>
-</ul>
-                            </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
-                        </div>
-                        <!-- TITLE MENU :: END -->
-                    </li>
-                </ul>
+                </div>
+                <!-- PAGE ACTIONS :: END -->
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- FOCUS BUTTON :: START -->
+                    <!-- A switch: hides everything but the top bar, the document and the side table of contents. "focus_mode": true starts it on. -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading kb-focus-toggle" href="#" role="button" aria-pressed="false" title="Focus mode" aria-label="Focus mode" data-kb-focus><span class="kb-focus-enter" data-uk-icon="expand"></span><span class="kb-focus-leave" data-uk-icon="shrink"></span></a>
+                    </li>
+                    <!-- FOCUS BUTTON :: END -->
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -1553,10 +1592,10 @@ Lists all tables starting with "PNR" sorted by owner and table name.
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -1579,7 +1618,7 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 <!-- CONTENT :: START -->
 <div class="uk-container uk-container-center">
 <!-- MAIN CONTENT :: START -->
-<main class="kb-main">
+<main class="kb-main kb-main-sidebar">
     <div class="kb-main-body">
     <!-- PRINT HEADER :: START -->
     <!-- Shown only on paper: the document title above the contents. -->
@@ -1587,10 +1626,13 @@ Lists all tables starting with "PNR" sorted by owner and table name.
         <h1 class="kb-print-doc-title">Useful Oracle queries for SAP Basis Administrators</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 <!-- HEADER STRIP :: START -->
 <div class="kb-doc-strip">
-    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 73 of 100, Complete" aria-label="Quality 73 of 100, Complete"><span class="kb-q-emblem kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="73 100" stroke-linecap="round"></circle></svg><span class="num">73</span></span></a>
+    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 72 of 100, Complete" aria-label="Quality 72 of 100, Complete"><span class="kb-q-emblem kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="72 100" stroke-linecap="round"></circle></svg><span class="num">72</span></span></a>
     <a class="uk-label kb-badge kb-label-doctype" href="DocType_Reference.html" title="DocType: Reference">Reference</a>
     <a class="uk-label kb-badge uk-label-success" href="Status_Released.html" title="Status: Released">Released</a>
     <a class="uk-label kb-badge uk-label-warning" href="Priority_Normal.html" title="Priority: Normal">Normal</a>
@@ -1636,149 +1678,149 @@ Lists all tables starting with "PNR" sorted by owner and table name.
                 <div class="kb-group">
                     <h3>Classification</h3>
                     <dl>
-                        <dt>DocType</dt>
+                        <dt title="DocType">DocType</dt>
                         <dd>
-                            <a href="DocType_Reference.html">Reference</a>
+                            <span class="kb-item"><a class="kb-val" href="DocType_Reference.html" title="Reference">Reference</a></span>
                         </dd>
-                        <dt>Category</dt>
+                        <dt title="Category">Category</dt>
                         <dd>
-                            <a href="Category_Note.html">Note</a>
+                            <span class="kb-item"><a class="kb-val" href="Category_Note.html" title="Note">Note</a></span>
                         </dd>
-                        <dt>Topic</dt>
+                        <dt title="Topic">Topic</dt>
                         <dd>
-                            <a href="Topic_Administration.html">Administration</a>,
-                            <a href="Topic_Archiving.html">Archiving</a>,
-                            <a href="Topic_Housekeeping.html">Housekeeping</a>,
-                            <a href="Topic_Maintenance.html">Maintenance</a>,
-                            <a href="Topic_Monitoring.html">Monitoring</a>,
-                            <a href="Topic_Performance.html">Performance</a>,
-                            <a href="Topic_User.html">User</a>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Administration.html" title="Administration">Administration</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Archiving.html" title="Archiving">Archiving</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Housekeeping.html" title="Housekeeping">Housekeeping</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Maintenance.html" title="Maintenance">Maintenance</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Monitoring.html" title="Monitoring">Monitoring</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Performance.html" title="Performance">Performance</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_User.html" title="User">User</a></span>
                         </dd>
-                        <dt>Scope</dt>
+                        <dt title="Scope">Scope</dt>
                         <dd>
-                            <a href="Scope_Database_Administration.html">Database Administration</a>
+                            <span class="kb-item"><a class="kb-val" href="Scope_Database_Administration.html" title="Database Administration">Database Administration</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Systems</h3>
                     <dl>
-                        <dt>Product</dt>
+                        <dt title="Product">Product</dt>
                         <dd>
-                            <a href="Product_AIX.html">AIX</a>,
-                            <a href="Product_SQLPlus.html">SQLPlus</a>,
-                            <a href="Product_RHEL.html">RHEL</a>
+                            <span class="kb-item"><a class="kb-val" href="Product_AIX.html" title="AIX">AIX</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Product_SQLPlus.html" title="SQLPlus">SQLPlus</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Product_RHEL.html" title="RHEL">RHEL</a></span>
                         </dd>
-                        <dt>Database</dt>
+                        <dt title="Database">Database</dt>
                         <dd>
-                            <a href="Database_Oracle.html">Oracle</a>
+                            <span class="kb-item"><a class="kb-val" href="Database_Oracle.html" title="Oracle">Oracle</a></span>
                         </dd>
-                        <dt>OS</dt>
+                        <dt title="OS">OS</dt>
                         <dd>
-                            <a href="OS_Linux.html">Linux</a>,
-                            <a href="OS_Unix.html">Unix</a>
+                            <span class="kb-item"><a class="kb-val" href="OS_Linux.html" title="Linux">Linux</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="OS_Unix.html" title="Unix">Unix</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Technical objects</h3>
                     <dl>
-                        <dt>Command</dt>
+                        <dt title="Command">Command</dt>
                         <dd>
-                            <a class="kb-obj" href="Command_sqlplus.html">sqlplus</a>
+                            <a class="kb-obj kb-val" href="Command_sqlplus.html" title="sqlplus">sqlplus</a>
                         </dd>
-                        <dt>Table</dt>
+                        <dt title="Table">Table</dt>
                         <dd>
-                            <a class="kb-obj" href="Table_ALL_TABLES.html">ALL_TABLES</a>
-                            <a class="kb-obj" href="Table_DATABASE_PROPERTIES.html">DATABASE_PROPERTIES</a>
-                            <a class="kb-obj" href="Table_DBA_DATA_FILES.html">DBA_DATA_FILES</a>
-                            <a class="kb-obj" href="Table_DBA_FREE_SPACE.html">DBA_FREE_SPACE</a>
-                            <a class="kb-obj" href="Table_DBA_HIST_SEG_STAT.html">DBA_HIST_SEG_STAT</a>
-                            <a class="kb-obj" href="Table_DBA_HIST_SNAPSHOT.html">DBA_HIST_SNAPSHOT</a>
-                            <a class="kb-obj" href="Table_DBA_INDEXES.html">DBA_INDEXES</a>
-                            <a class="kb-obj" href="Table_DBA_OBJECTS.html">DBA_OBJECTS</a>
-                            <a class="kb-obj" href="Table_DBA_REGISTRY.html">DBA_REGISTRY</a>
-                            <a class="kb-obj" href="Table_DBA_SEGMENTS.html">DBA_SEGMENTS</a>
-                            <a class="kb-obj" href="Table_DBA_TABLES.html">DBA_TABLES</a>
-                            <a class="kb-obj" href="Table_DBA_TABLESPACES.html">DBA_TABLESPACES</a>
-                            <a class="kb-obj" href="Table_DBA_TEMP_FILES.html">DBA_TEMP_FILES</a>
-                            <a class="kb-obj" href="Table_DBA_TEMP_FREE_SPACE.html">DBA_TEMP_FREE_SPACE</a>
-                            <a class="kb-obj" href="Table_DBA_USERS.html">DBA_USERS</a>
-                            <a class="kb-obj" href="Table_RSSTATMANREQMAP.html">RSSTATMANREQMAP</a>
-                            <a class="kb-obj" href="Table_SYS.V_TEMP_EXTENT_POOL.html">SYS.V_$TEMP_EXTENT_POOL</a>
-                            <a class="kb-obj" href="Table_SYS.V_TEMP_SPACE_HEADER.html">SYS.V_$TEMP_SPACE_HEADER</a>
-                            <a class="kb-obj" href="Table_T000.html">T000</a>
-                            <a class="kb-obj" href="Table_USER_SEGMENTS.html">USER_SEGMENTS</a>
-                            <a class="kb-obj" href="Table_USR02.html">USR02</a>
-                            <a class="kb-obj" href="Table_VDATABASE.html">V$DATABASE</a>
-                            <a class="kb-obj" href="Table_VDATAFILE.html">V$DATAFILE</a>
-                            <a class="kb-obj" href="Table_VINSTANCE.html">V$INSTANCE</a>
-                            <a class="kb-obj" href="Table_VLOG.html">V$LOG</a>
-                            <a class="kb-obj" href="Table_VLOGFILE.html">V$LOGFILE</a>
-                            <a class="kb-obj" href="Table_VPARAMETER.html">V$PARAMETER</a>
-                            <a class="kb-obj" href="Table_VSESSION_CONNECT_INFO.html">V$SESSION_CONNECT_INFO</a>
-                            <a class="kb-obj" href="Table_VVERSION.html">V$VERSION</a>
+                            <a class="kb-obj kb-val" href="Table_ALL_TABLES.html" title="ALL_TABLES">ALL_TABLES</a>
+                            <a class="kb-obj kb-val" href="Table_DATABASE_PROPERTIES.html" title="DATABASE_PROPERTIES">DATABASE_PROPERTIES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_DATA_FILES.html" title="DBA_DATA_FILES">DBA_DATA_FILES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_FREE_SPACE.html" title="DBA_FREE_SPACE">DBA_FREE_SPACE</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_HIST_SEG_STAT.html" title="DBA_HIST_SEG_STAT">DBA_HIST_SEG_STAT</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_HIST_SNAPSHOT.html" title="DBA_HIST_SNAPSHOT">DBA_HIST_SNAPSHOT</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_INDEXES.html" title="DBA_INDEXES">DBA_INDEXES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_OBJECTS.html" title="DBA_OBJECTS">DBA_OBJECTS</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_REGISTRY.html" title="DBA_REGISTRY">DBA_REGISTRY</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_SEGMENTS.html" title="DBA_SEGMENTS">DBA_SEGMENTS</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_TABLES.html" title="DBA_TABLES">DBA_TABLES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_TABLESPACES.html" title="DBA_TABLESPACES">DBA_TABLESPACES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_TEMP_FILES.html" title="DBA_TEMP_FILES">DBA_TEMP_FILES</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_TEMP_FREE_SPACE.html" title="DBA_TEMP_FREE_SPACE">DBA_TEMP_FREE_SPACE</a>
+                            <a class="kb-obj kb-val" href="Table_DBA_USERS.html" title="DBA_USERS">DBA_USERS</a>
+                            <a class="kb-obj kb-val" href="Table_RSSTATMANREQMAP.html" title="RSSTATMANREQMAP">RSSTATMANREQMAP</a>
+                            <a class="kb-obj kb-val" href="Table_SYS.V_TEMP_EXTENT_POOL.html" title="SYS.V_$TEMP_EXTENT_POOL">SYS.V_$TEMP_EXTENT_POOL</a>
+                            <a class="kb-obj kb-val" href="Table_SYS.V_TEMP_SPACE_HEADER.html" title="SYS.V_$TEMP_SPACE_HEADER">SYS.V_$TEMP_SPACE_HEADER</a>
+                            <a class="kb-obj kb-val" href="Table_T000.html" title="T000">T000</a>
+                            <a class="kb-obj kb-val" href="Table_USER_SEGMENTS.html" title="USER_SEGMENTS">USER_SEGMENTS</a>
+                            <a class="kb-obj kb-val" href="Table_USR02.html" title="USR02">USR02</a>
+                            <a class="kb-obj kb-val" href="Table_VDATABASE.html" title="V$DATABASE">V$DATABASE</a>
+                            <a class="kb-obj kb-val" href="Table_VDATAFILE.html" title="V$DATAFILE">V$DATAFILE</a>
+                            <a class="kb-obj kb-val" href="Table_VINSTANCE.html" title="V$INSTANCE">V$INSTANCE</a>
+                            <a class="kb-obj kb-val" href="Table_VLOG.html" title="V$LOG">V$LOG</a>
+                            <a class="kb-obj kb-val" href="Table_VLOGFILE.html" title="V$LOGFILE">V$LOGFILE</a>
+                            <a class="kb-obj kb-val" href="Table_VPARAMETER.html" title="V$PARAMETER">V$PARAMETER</a>
+                            <a class="kb-obj kb-val" href="Table_VSESSION_CONNECT_INFO.html" title="V$SESSION_CONNECT_INFO">V$SESSION_CONNECT_INFO</a>
+                            <a class="kb-obj kb-val" href="Table_VVERSION.html" title="V$VERSION">V$VERSION</a>
                         </dd>
-                        <dt>User</dt>
+                        <dt title="User">User</dt>
                         <dd>
-                            <a class="kb-obj" href="User_oracle.html">oracle</a>
+                            <a class="kb-obj kb-val" href="User_oracle.html" title="oracle">oracle</a>
                         </dd>
-                        <dt>Filesystem</dt>
+                        <dt title="Filesystem">Filesystem</dt>
                         <dd>
-                            <a class="kb-obj" href="Filesystem_oracle.html">/oracle</a>
+                            <a class="kb-obj kb-val" href="Filesystem_oracle.html" title="/oracle">/oracle</a>
                         </dd>
-                        <dt>SAP note</dt>
+                        <dt title="SAP note">SAP note</dt>
                         <dd>
-                            <a class="kb-obj" href="https://me.sap.com/notes/1522952">1522952</a>
+                            <a class="kb-obj kb-val" href="https://me.sap.com/notes/1522952" title="1522952">1522952</a>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Organisation</h3>
                     <dl>
-                        <dt>Team</dt>
+                        <dt title="Team">Team</dt>
                         <dd>
-                            <a href="Team_SAP.html">SAP</a>
+                            <span class="kb-item"><a class="kb-val" href="Team_SAP.html" title="SAP">SAP</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Lifecycle</h3>
                     <dl>
-                        <dt>Status</dt>
+                        <dt title="Status">Status</dt>
                         <dd>
-                            <a href="Status_Released.html">Released</a>
+                            <span class="kb-item"><a class="kb-val" href="Status_Released.html" title="Released">Released</a></span>
                         </dd>
-                        <dt>Priority</dt>
+                        <dt title="Priority">Priority</dt>
                         <dd>
-                            <a href="Priority_Normal.html">Normal</a>
+                            <span class="kb-item"><a class="kb-val" href="Priority_Normal.html" title="Normal">Normal</a></span>
                         </dd>
-                        <dt>Date</dt>
+                        <dt title="Date">Date</dt>
                         <dd>
-                            <a href="events_20260506.html">2026-05-06 00:00:00</a>
+                            <span class="kb-item"><a class="kb-val" href="events_20260506.html" title="2026-05-06">2026-05-06</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Other</h3>
                     <dl>
-                        <dt>Tag</dt>
+                        <dt title="Tag">Tag</dt>
                         <dd>
-                            <a href="Tag_autoextend.html">autoextend</a>,
-                            <a href="Tag_datafile.html">datafile</a>,
-                            <a href="Tag_discovery.html">discovery</a>,
-                            <a href="Tag_growth.html">growth</a>,
-                            <a href="Tag_tracking.html">tracking</a>,
-                            <a href="Tag_locking.html">locking</a>,
-                            <a href="Tag_segment.html">segment</a>,
-                            <a href="Tag_undo.html">undo</a>,
-                            <a href="Tag_group.html">group</a>,
-                            <a href="Tag_instance.html">instance</a>,
-                            <a href="Tag_query.html">query</a>,
-                            <a href="Tag_redolog.html">redolog</a>,
-                            <a href="Tag_size.html">size</a>,
-                            <a href="Tag_table.html">table</a>,
-                            <a href="Tag_tablespace.html">tablespace</a>
+                            <span class="kb-item"><a class="kb-val" href="Tag_autoextend.html" title="autoextend">autoextend</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_datafile.html" title="datafile">datafile</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_discovery.html" title="discovery">discovery</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_growth.html" title="growth">growth</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_tracking.html" title="tracking">tracking</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_locking.html" title="locking">locking</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_segment.html" title="segment">segment</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_undo.html" title="undo">undo</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_group.html" title="group">group</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_instance.html" title="instance">instance</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_query.html" title="query">query</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_redolog.html" title="redolog">redolog</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_size.html" title="size">size</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_table.html" title="table">table</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Tag_tablespace.html" title="tablespace">tablespace</a></span>
                         </dd>
                     </dl>
                 </div>
@@ -1791,7 +1833,7 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 
 <div class="kb-q-panel kb-q-complete">
     <div>
-        <span class="kb-q-emblem big kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="73 100" stroke-linecap="round"></circle></svg><span class="num">73</span></span>
+        <span class="kb-q-emblem big kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round"></circle></svg><span class="num">72</span></span>
         <div class="kb-q-chipline"><a class="kb-q-chip kb-q-complete" href="quality-guide.html#tiers" title="Tiers: Exemplary 75 and up, Complete 60 to 74, Basic 40 to 59, Stub under 40" data-uk-tooltip="pos: top-left">
             Complete</a></div>
         <div class="kb-q-rank" data-kb-doc="SAP-BC-ORA-SQL-QUERIES.html"></div>
@@ -1799,8 +1841,8 @@ Lists all tables starting with "PNR" sorted by owner and table name.
     <div>
         <div class="kb-q-dim" data-kb-dim="findable" title="Can a reader find the document and know what it is? Points for the frontmatter keys, known values and a Summary." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-findable">Findable</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 73%"></span><span class="kb-q-tick"></span></span>
-            <span>11 / 15</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 67%"></span><span class="kb-q-tick"></span></span>
+            <span>10 / 15</span>
         </div>
         <div class="kb-q-dim" data-kb-dim="structured" title="Is it organised like its kind? Points for sections, a first section that gives context, the shape of its type and the sections of its skeleton." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-structured">Structured</a></span>
@@ -1819,26 +1861,26 @@ Lists all tables starting with "PNR" sorted by owner and table name.
         </div>
         <div class="kb-q-dim" data-kb-dim="current" title="Can a reader trust it today? Points for a final status and a recent Date." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-current">Current</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 95%"></span><span class="kb-q-tick"></span></span>
+            <span class="kb-q-bar"><span class="fill" style="width: 94%"></span><span class="kb-q-tick"></span></span>
             <span>19 / 20</span>
         </div>
         <ul class="kb-q-checks">
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Status key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
-            <li class="ok" title="Status, Priority and DocType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority and DocType</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Status key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
+            <li class="ok" title="Status, Priority, DocType, Category and WorkType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority, DocType, Category and WorkType</a></li>
             <li class="ok" title="The body is split into `##` sections, so readers can skim it and the table of contents works." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-sections">Two or more sections</a></li>
             <li class="ok" title="The first section gives context: Description, Introduction, Overview, Summary, Objective, Context or Problem." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-context">Opens with context</a></li>
             <li class="ok" title="The body has the shape of its DocType." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-doctype-fit">Fits a reference: a table or a list</a></li>
             <li class="ok" title="The document has the sections of its skeleton, the template for its Category or WorkType." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-skeleton-section">Overview section</a></li>
             <li class="ok" title="The body reaches the word target of its type: how-to guide 150, reference 200, explanation 500, tutorial 800, records 60. Code blocks do not count." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-words">Long enough for its type</a></li>
             <li class="ok" title="The document cites an external source: an SAP note, vendor documentation, a ticket." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-source">Cites a source</a></li>
-            <li class="ok" title="The Status is final: Released, Completed, Finished or Successful." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-final-status">Final status</a></li>
+            <li class="ok" title="The Status is final: Released, Completed, Finished, Successful or Degraded." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-final-status">Final status</a></li>
             <li class="todo" title="Write something under each heading, or remove the empty heading." data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-empty-section">Fill or remove the empty section</a><span class="gain">+6</span>
 </li>
@@ -1862,6 +1904,9 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 </li>
             <li class="todo" title='Add "Author: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Author key</a><span class="gain">+1</span>
+</li>
+            <li class="todo" title='Add "WorkType: Knowledge" for a procedure, note, post or report; Change, Incident, Task or Meeting for a record.' data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-core-keys">Add the WorkType key</a><span class="gain">+1</span>
 </li>
             <li class="todo" title="Points halve every 4 years. Review the content, then set the Date to today." data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-freshness">Review it: it is 0 years old</a><span class="gain">+1</span>
@@ -1907,9 +1952,10 @@ Lists all tables starting with "PNR" sorted by owner and table name.
                 <dd>
 <code>SAP-BC-ORA-SQL-QUERIES.md</code>: <a href="#modal-full-source" data-uk-toggle>View source</a>
                     , <a href="https://github.com/t00m/techdoc/edit/main/source/SAP-BC-ORA-SQL-QUERIES.md" target="_blank" rel="noopener">Edit</a>
+                    , <a href="add.html" data-kb-edit="SAP-BC-ORA-SQL-QUERIES.md">Edit in the editor</a>
                 </dd>
                 <dt>Built</dt>
-                <dd>Monday, October 26, 2026 at 21:41</dd>
+                <dd>Saturday, November 28, 2026 at 09:27</dd>
             </dl>
         </div>
         <!-- HISTORY PANEL :: END -->
@@ -1917,6 +1963,8 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 </section>
 <!-- INFO CARD :: END -->
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
@@ -2015,8 +2063,8 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 </li>
 <!-- TOC TOP --><li class="uk-link-toggle">
 <a class="uk-link-heading" href="#sap-queries">SAP Queries</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#system-in-upgrade-enable-imports">System in upgrade &#8212; enable imports</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#brbackup-error-clear-lock">BRBACKUP error &#8212; clear lock</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#system-in-upgrade-enable-imports">System in upgrade — enable imports</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#brbackup-error-clear-lock">BRBACKUP error — clear lock</a></li>
 </ul>
 </li>
 <!-- TOC TOP --><li class="uk-link-toggle">
@@ -2136,8 +2184,8 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 </li>
 <li>
 <a href="#sap-queries">SAP Queries</a><ul>
-<li><a href="#system-in-upgrade-enable-imports">System in upgrade &#8212; enable imports</a></li>
-<li><a href="#brbackup-error-clear-lock">BRBACKUP error &#8212; clear lock</a></li>
+<li><a href="#system-in-upgrade-enable-imports">System in upgrade — enable imports</a></li>
+<li><a href="#brbackup-error-clear-lock">BRBACKUP error — clear lock</a></li>
 </ul>
 </li>
 <li>
@@ -2161,7 +2209,7 @@ Lists all tables starting with "PNR" sorted by owner and table name.
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="overview">Overview</h2>
 <div class="kb-section-body uk-container">
-<p>This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks including instance and database monitoring, tablespace and datafile management, table and index analysis, user and security management, and growth trend analysis using Oracle&#8217;s Automatic Workload Repository (AWR).</p>
+<p>This is a comprehensive reference of SQL*Plus queries for SAP Basis Administrators working with Oracle databases. It covers database administration tasks including instance and database monitoring, tablespace and datafile management, table and index analysis, user and security management, and growth trend analysis using Oracle’s Automatic Workload Repository (AWR).</p>
 <p>All queries should work in any Oracle 10g+ instance with SAP schema (<code>SAPSR3</code> owner). Queries use standard Oracle data dictionary views and dynamic performance views.</p>
 <p><em>DBSID</em> is <code>SDB</code>.</p>
 </div>
@@ -2194,7 +2242,7 @@ SPOOL &lt;filename&gt;    -- Optional: redirect output to file
 SPOOL OFF
 </code></pre>
 </div>
-<p>For detailed formatting options, see the <a href="http://docs.oracle.com/cd/B19306_01/server.102/b14357/ch12040.htm">SQL*Plus User&#8217;s Guide and Reference</a>.</p>
+<p>For detailed formatting options, see the <a href="http://docs.oracle.com/cd/B19306_01/server.102/b14357/ch12040.htm">SQL*Plus User’s Guide and Reference</a>.</p>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="common-format-variables">Common Format Variables</h3>
 <div class="kb-section-body uk-container">
@@ -2239,10 +2287,10 @@ FROM v$version;
 <div class="kb-code">
 <div class="kb-code-bar"><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button></div>
 <pre><code>BANNER
-Oracle Database 11g Enterprise Edition Release 11.2.0.3.0 &#8211; 64bit Production
-PL/SQL Release 11.2.0.3.0 &#8211; Production CORE    11.2.0.3.0      Production
-TNS for IBM/AIX RISC System/6000: Version 11.2.0.3.0 &#8211; Production
-NLSRTL Version 11.2.0.3.0 &#8211; Production
+Oracle Database 11g Enterprise Edition Release 11.2.0.3.0 – 64bit Production
+PL/SQL Release 11.2.0.3.0 – Production CORE    11.2.0.3.0      Production
+TNS for IBM/AIX RISC System/6000: Version 11.2.0.3.0 – Production
+NLSRTL Version 11.2.0.3.0 – Production
 </code></pre>
 </div>
 </div>
@@ -2838,7 +2886,7 @@ WHERE TABLESPACE_NAME LIKE '%&lt;TABLESPACE_NAME&gt;%';
 <div class="kb-code">
 <div class="kb-code-bar"><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button></div>
 <pre><code>Datafile                                          Size(MB)
-[&#8230;]
+[…]
 /oracle/SDB/sapdata9/sr3731_3/sr3731.data3           20000
 /oracle/SDB/sapdata9/sr3731_4/sr3731.data4           20000
 /oracle/SDB/sapdata9/sr3731_5/sr3731.data5           20000
@@ -3098,7 +3146,7 @@ GROUP BY segment_name;
 <p><strong>Parameters</strong></p>
 <ul>
 <li>
-<code>&amp;TABLE_NAME</code> &#8212; table name (case-insensitive; will be converted to uppercase)</li>
+<code>&amp;TABLE_NAME</code> — table name (case-insensitive; will be converted to uppercase)</li>
 </ul>
 <p><strong>Example</strong></p>
 <p>To find the size of <code>RSSTATMANREQMAP</code>:</p>
@@ -3183,9 +3231,9 @@ ORDER BY segment_type, bytes DESC;
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="segment-growth-and-historical-analysis">Segment Growth and Historical Analysis</h2>
 <div class="kb-section-body uk-container">
-<p>This section provides queries using Oracle&#8217;s Automatic Workload Repository (AWR) to track segment growth over time.</p>
+<p>This section provides queries using Oracle’s Automatic Workload Repository (AWR) to track segment growth over time.</p>
 <blockquote>
-<p><strong>&#10071; IMPORTANT</strong>\
+<p><strong>❗ IMPORTANT</strong>\
 AWR must be enabled and retention set appropriately. Growth queries require at least two snapshots spanning your target time period.</p>
 </blockquote>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
@@ -3339,16 +3387,16 @@ SPOOL OFF
 <p><strong>Parameters</strong></p>
 <ul>
 <li>
-<code>TO_TIMESTAMP('17-JAN-2026', 'DD-MON-RRRR')</code> &#8212; start of date range (adjust as needed)</li>
+<code>TO_TIMESTAMP('17-JAN-2026', 'DD-MON-RRRR')</code> — start of date range (adjust as needed)</li>
 <li>
-<code>TO_TIMESTAMP('21-JAN-2026', 'DD-MON-RRRR')</code> &#8212; end of date range (adjust as needed)</li>
+<code>TO_TIMESTAMP('21-JAN-2026', 'DD-MON-RRRR')</code> — end of date range (adjust as needed)</li>
 </ul>
 <p><strong>Output Interpretation</strong></p>
 <ul>
 <li>
-<code>block_increase_mbytes</code> &#8212; daily growth (positive = growing, negative = shrinking)</li>
+<code>block_increase_mbytes</code> — daily growth (positive = growing, negative = shrinking)</li>
 <li>
-<code>total_size_mb</code> &#8212; current size from live dictionary (snapshot of today&#8217;s allocation)</li>
+<code>total_size_mb</code> — current size from live dictionary (snapshot of today’s allocation)</li>
 </ul>
 </div>
 </div>
@@ -3421,7 +3469,7 @@ SPOOL OFF
 <h2 class="kb-h2" id="sap-queries">SAP Queries</h2>
 <div class="kb-section-body uk-container">
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
-<h3 class="kb-h3" id="system-in-upgrade-enable-imports">System in upgrade &#8212; enable imports</h3>
+<h3 class="kb-h3" id="system-in-upgrade-enable-imports">System in upgrade — enable imports</h3>
 <div class="kb-section-body uk-container">
 <p>When the system is marked as being in upgrade and you need to enable imports:</p>
 <div class="kb-code">
@@ -3432,12 +3480,12 @@ SPOOL OFF
 COMMIT;
 </code></pre>
 </div>
-<p><strong>&#9888;&#65039; WARNING</strong>\
+<p><strong>⚠️ WARNING</strong>\
 Only execute this if you intend to allow imports during a system upgrade.</p>
 </div>
 </div>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
-<h3 class="kb-h3" id="brbackup-error-clear-lock">BRBACKUP error &#8212; clear lock</h3>
+<h3 class="kb-h3" id="brbackup-error-clear-lock">BRBACKUP error — clear lock</h3>
 <div class="kb-section-body uk-container">
 <p>If BRBACKUP reports it is currently running or was killed:</p>
 <p><strong>Error message</strong></p>
@@ -3601,7 +3649,7 @@ ORDER BY owner, table_name;
 <p><strong>Parameters</strong></p>
 <ul>
 <li>
-<code>LIKE 'PNR%'</code> &#8212; adjust pattern as needed (% = wildcard)</li>
+<code>LIKE 'PNR%'</code> — adjust pattern as needed (% = wildcard)</li>
 </ul>
 <p><strong>Output</strong></p>
 <p>Lists all tables starting with "PNR" sorted by owner and table name.</p>
@@ -3612,6 +3660,130 @@ ORDER BY owner, table_name;
     </div>
     <!-- DOCUMENT BODY :: END -->
     </div>
+    <!-- SIDE TABLE OF CONTENTS :: START -->
+    <aside class="kb-toc-sidebar kb-noprint" aria-label="Table of contents">
+        <div class="kb-toc-sidebar-actions">
+            <button class="uk-icon-button" type="button" data-kb-fold-all="open" title="Expand all sections" aria-label="Expand all sections" data-uk-icon="icon: plus"></button>
+            <button class="uk-icon-button" type="button" data-kb-fold-all="close" title="Collapse all sections" aria-label="Collapse all sections" data-uk-icon="icon: minus"></button>
+        </div>
+        <nav class="kb-toc-nav kb-toc-sidebar-nav" data-uk-scrollspy-nav="closest: li; scroll: true; offset: 80">
+            <ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites-and-setup">Prerequisites and Setup</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#configuration">Configuration</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#common-format-variables">Common Format Variables</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#database">Database</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-oracle-database-version">Show Oracle Database version</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-details">Show database details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-size">Show database size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#show-oracle-instant-client-version">Show Oracle Instant Client Version</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#installed-components-in-database">Installed components in Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#instance">Instance</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-instance-details">Show database instance details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#monitor-instance-status-of-oracle">Monitor instance status of oracle</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#db-schema-for-sdb">DB Schema for SDB</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tablespaces">Tablespaces</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-tablespaces-details">Show tablespaces details</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles-for-tablespace">List of datafiles for tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-being-used-by-tablespace">Find tables being used by tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-autoextend">Check autoextend</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-what-is-the-retention-period-for-psapundo-tablespace">Check what is the retention period for PSAPUNDO tablespace</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-total-used-and-free-space-for-tablespaces">Get total, used and free space for tablespaces</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#psaptemp">PSAPTEMP</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tables">Tables</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size">Get table size</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#users">Users</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-database-users">Show database users</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#to-see-all-user-who-were-locked-by-the-system-admin">To see all user who were locked by the system admin</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-users">List of users</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#unlock-user-account">(Un)lock user account</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#create-user">Create user</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#delete-sap-user-or-another-user">Delete SAP* user (or another user)</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#password-complexity">Password complexity</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#activate-complexity-in-profiles">Activate complexity in profiles:</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#deativate-complexity-in-profiles">Deativate complexity in profiles:</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#datafiles">Datafiles</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-datafiles">Check datafiles</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-datafiles">List of datafiles</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#resize-datafile-until-size">Resize datafile until size</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#redologs">Redologs</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group">List of redologs groups and files belonging to each group</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups">Active Redolog groups</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details">Check the online redolog files details</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#redologs_1">Redologs</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#list-of-redologs-groups-and-files-belonging-to-each-group_1">List of redologs groups and files belonging to each group</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#active-redolog-groups_1">Active Redolog groups</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-the-online-redolog-files-details_1">Check the online redolog files details</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#table-size-analysis">Table Size Analysis</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-single-table-size">Get single table size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#get-table-size-from-user_segments">Get table size from USER_SEGMENTS</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#size-multiple-specific-tables-with-their-indexes">Size multiple specific tables with their indexes</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#segment-growth-and-historical-analysis">Segment Growth and Historical Analysis</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#table-size-over-last-30-days">Table size over last 30 days</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-growth-tracking-with-object-types">Detailed growth tracking with object types</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#daily-space-delta-growth-rate-with-current-total-size">Daily space delta (growth rate) with current total size</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#simplified-daily-growth-without-current-size-lookup">Simplified daily growth without current size lookup</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#sap-queries">SAP Queries</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#system-in-upgrade-enable-imports">System in upgrade — enable imports</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#brbackup-error-clear-lock">BRBACKUP error — clear lock</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#instance-management">Instance Management</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#show-instance-startup-time">Show instance startup time</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#tablespace-capacity-and-free-space">Tablespace Capacity and Free Space</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#detailed-tablespace-usage-permanent-and-temporary">Detailed tablespace usage (permanent and temporary)</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#discovery-queries">Discovery Queries</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#find-tables-matching-a-name-pattern">Find tables matching a name pattern</a></li>
+</ul>
+</li>
+</ul>
+        </nav>
+    </aside>
+    <!-- SIDE TABLE OF CONTENTS :: END -->
 </main>
 <!-- MAIN CONTENT :: END -->
 <!-- BACK TO TOP :: START -->
@@ -3619,8 +3791,8 @@ ORDER BY owner, table_name;
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -3672,6 +3844,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

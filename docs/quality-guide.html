@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - Quality guide</title>
+    <title>Quality guide - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <!-- DATATABLES SETUP :: START -->
     <script class="init">
         $(document).ready(function() {
@@ -40,12 +41,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -93,6 +95,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -188,10 +196,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -207,15 +212,14 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
+
             <div class="kb4it-navbar-title">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="Quality guide"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">Quality guide</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- TITLE MENU CONTENTS :: START -->
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
                             <div class="uk-navbar-dropdown-nav kb4it-title-toc">
 <ul class="uk-nav uk-nav-default">
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#intro">How the quality score works</a></li>
@@ -224,6 +228,7 @@
 <a class="uk-link-heading" href="#dim-findable">Findable (15 points)</a><ul>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-core-keys">Core keys</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-known-values">Known values</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-work-category">Category goes with WorkType</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-summary">Summary</a></li>
 </ul>
 </li>
@@ -252,6 +257,8 @@
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-image">Image or diagram</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-broken-link">Working links</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-missing-image">Images present</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-author-profile">Profiles for the people it names</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-author-contact">Contact details in profiles</a></li>
 </ul>
 </li>
 <!-- TOC TOP --><li class="uk-link-toggle">
@@ -275,22 +282,28 @@
 </li>
 </ul>
                             </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
                         </div>
                         <!-- TITLE MENU :: END -->
                     </li>
                 </ul>
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -300,10 +313,10 @@
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -334,8 +347,13 @@
         <h1 class="kb-print-doc-title">Quality guide</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
@@ -347,6 +365,7 @@
 <a class="uk-link-heading" href="#dim-findable">Findable (15 points)</a><ul>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-core-keys">Core keys</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-known-values">Known values</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-work-category">Category goes with WorkType</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-summary">Summary</a></li>
 </ul>
 </li>
@@ -375,6 +394,8 @@
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-image">Image or diagram</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-broken-link">Working links</a></li>
 <!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-missing-image">Images present</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-author-profile">Profiles for the people it names</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#check-author-contact">Contact details in profiles</a></li>
 </ul>
 </li>
 <!-- TOC TOP --><li class="uk-link-toggle">
@@ -411,6 +432,7 @@
 <a href="#dim-findable">Findable (15 points)</a><ul>
 <li><a href="#check-core-keys">Core keys</a></li>
 <li><a href="#check-known-values">Known values</a></li>
+<li><a href="#check-work-category">Category goes with WorkType</a></li>
 <li><a href="#check-summary">Summary</a></li>
 </ul>
 </li>
@@ -439,6 +461,8 @@
 <li><a href="#check-image">Image or diagram</a></li>
 <li><a href="#check-broken-link">Working links</a></li>
 <li><a href="#check-missing-image">Images present</a></li>
+<li><a href="#check-author-profile">Profiles for the people it names</a></li>
+<li><a href="#check-author-contact">Contact details in profiles</a></li>
 </ul>
 </li>
 <li>
@@ -473,7 +497,7 @@
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="tiers">Tiers</h2>
 <div class="kb-section-body uk-container">
-<div class="kb-table uk-overflow-auto"><table>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
 <thead>
 <tr>
 <th>Tier</th>
@@ -509,7 +533,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Records (documents with a <code>WorkType</code>: changes, incidents, tasks, meetings) are short by nature. They are judged by the sections of their WorkType skeleton instead of the shape of a DocType, need 60 words instead of 150 to 800, and get points for a final status instead of a recent date. A record is compared with records of the same WorkType.</p>
+<p>Records (documents whose <code>WorkType</code> is Change, Incident, Task or Meeting) are short by nature. They are judged by the sections of their WorkType skeleton instead of the shape of a DocType, need 60 words instead of 150 to 800, and get points for a final status instead of a recent date. A record is compared with records of the same WorkType.</p>
 </div>
 </div>
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
@@ -519,22 +543,23 @@
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="check-core-keys">Core keys</h3>
 <div class="kb-section-body uk-container">
-<p><strong>What it checks.</strong> The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product.</p>
-<p><strong>How to meet it.</strong> Add each missing key to the frontmatter, between the two <code>---</code> lines at the top of the file. One point per key.</p>
+<p><strong>What it checks.</strong> The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product.</p>
+<p><strong>How to meet it.</strong> Add each missing key to the frontmatter, between the two <code>---</code> lines at the top of the file. One point per key. WorkType is <code>Knowledge</code> for a procedure, note, post or report, and Change, Incident, Task or Meeting for a record.</p>
 <div class="kb-code">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
 <pre><code class="language-markdown">---
-Author: Ana P&#233;rez
+Author: Ana Pérez
+Category: Procedure
 Date: 2026-10-24
 DocType: How-to guide
-Category: Procedure
+Product: ADS
+Scope: SAP Administration
 Status: Released
 Tag: certificate, renewal
 Topic: Security
-Scope: SAP Administration
-Product: ADS
+WorkType: Knowledge
 ---
 </code></pre>
 </div>
@@ -543,15 +568,32 @@ Product: ADS
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="check-known-values">Known values</h3>
 <div class="kb-section-body uk-container">
-<p><strong>What it checks.</strong> Status, Priority and DocType use values the theme knows, so lists, colours and filters work.</p>
-<p><strong>How to meet it.</strong> Use one of these values. Status: New, Open, Draft, Planned, Completed, Released, Finished, Successful, Deprecated, Obsolete, Withdrawn, Rejected. Priority: Critical, Very high, High, Medium, Normal, Low. DocType: Tutorial, How-to guide, Reference, Explanation. The list is in the <code>quality</code> block of <code>theme.json</code>.</p>
+<p><strong>What it checks.</strong> Status, Priority, DocType, Category and WorkType use values the theme knows, so lists, colours and filters work.</p>
+<p><strong>How to meet it.</strong> Use one of these values. Status: New, Open, Draft, Planned, Completed, Released, Finished, Successful, Degraded, Deprecated, Obsolete, Withdrawn, Rejected. Priority: Critical, Very high, High, Medium, Normal, Low. DocType: Tutorial, How-to guide, Reference, Explanation. Category: Procedure, Note, Post, Report, Template, Record, Minutes. WorkType: Knowledge, Change, Incident, Task, Meeting. An older <code>Category: Change</code> (or Incident, Task, Meeting) is not a known Category: move the type of work to WorkType. The list is in the <code>quality</code> block of <code>theme.json</code>.</p>
 <div class="kb-code">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
-<pre><code class="language-markdown">Status: Released
-Priority: Normal
+<pre><code class="language-markdown">Category: Procedure
 DocType: How-to guide
+Priority: Normal
+Status: Released
+WorkType: Knowledge
+</code></pre>
+</div>
+</div>
+</div>
+<div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
+<h3 class="kb-h3" id="check-work-category">Category goes with WorkType</h3>
+<div class="kb-section-body uk-container">
+<p><strong>What it checks.</strong> Category (the form of the document) goes with WorkType (the type of work). A wrong pair costs 3 points.</p>
+<p><strong>How to meet it.</strong> WorkType: Knowledge goes with Category: Procedure, Note, Post, Report or Template. Change, Incident and Task go with Category: Record. Meeting goes with Category: Minutes. The pairs are in <code>work_categories</code>, in the <code>quality</code> block of <code>theme.json</code>.</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-markdown">Category: Record
+WorkType: Incident
 </code></pre>
 </div>
 </div>
@@ -640,7 +682,7 @@ sapcontrol -nr 00 -function GetProcessList
 <h3 class="kb-h3" id="check-skeleton-section">Skeleton sections</h3>
 <div class="kb-section-body uk-container">
 <p><strong>What it checks.</strong> The document has the sections of its skeleton, the template for its Category or WorkType.</p>
-<p><strong>How to meet it.</strong> Add each missing section as a <code>##</code> heading, with its content. Similar names count: Overview also matches Description, Introduction or Information; Impact matches Scope, Risk or Justification; Rollback matches Fallback or Backout; Verification matches Validation or Check; Resolution matches Solution or Fix. A References section in a skeleton is scored once, under Connected. The skeletons are listed at the end of this page.</p>
+<p><strong>How to meet it.</strong> Add each missing section as a <code>##</code> heading, with its content. Similar names count: Overview also matches Description, Introduction or Information; Impact matches Scope, Risk or Justification; Rollback matches Fallback or Backout; Verification matches Validation or Check; Resolution matches Solution or Fix; Implementation Plan matches Plan, Steps or Procedure; Result matches Outcome, Review or Closure; Investigation matches Analysis, Diagnosis or Symptoms; Follow-up Actions matches Actions, Prevention or Lessons learned; Subtasks matches Steps, Checklist or Plan; Decisions matches Conclusions or Agreed. A References section in a skeleton is scored once, under Connected. The skeletons are listed at the end of this page.</p>
 <div class="kb-code">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
@@ -819,6 +861,42 @@ flowchart LR
 </div>
 </div>
 </div>
+<div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
+<h3 class="kb-h3" id="check-author-profile">Profiles for the people it names</h3>
+<div class="kb-section-body uk-container">
+<p><strong>What it checks.</strong> A document names a person readers can look up: role, team, how to reach them.</p>
+<p><strong>How to meet it.</strong> Add a file whose name starts with <code>PROFILE-</code>, such as <code>PROFILE-JANE-DOE.md</code>, with the title <code># Jane Doe</code>, <code>ProfileOf: Author</code> and at least one contact key. The person's page then shows the profile. Each person without a profile costs 2 points, and the profile checks cost at most 4 points per document. They apply once the knowledge base has a profile (<code>author_profiles</code> in the <code>quality</code> block of <code>theme.json</code>: <code>auto</code>, <code>true</code> or <code>false</code>). While the editor is on, the Quality tab links to the Add page with the Person profile skeleton.</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-markdown">---
+Email: jane.doe@example.org
+Role: Basis administrator
+Team: SAP Basis
+---
+
+# Jane Doe
+
+Runs the SAP Basis on-call rota.
+</code></pre>
+</div>
+</div>
+</div>
+<div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
+<h3 class="kb-h3" id="check-author-contact">Contact details in profiles</h3>
+<div class="kb-section-body uk-container">
+<p><strong>What it checks.</strong> The profile tells readers how to reach the person.</p>
+<p><strong>How to meet it.</strong> Add one of the contact keys to the profile: Email, Phone, Chat or Url (<code>people.contact_keys</code> in <code>repo.json</code> may list others). A private key (<code>people.private</code>) does not count, because readers cannot see it. Each person without contact details costs 1 point.</p>
+<div class="kb-code">
+<div class="kb-code-bar">
+<span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
+</div>
+<pre><code class="language-markdown">Email: jane.doe@example.org
+</code></pre>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
@@ -828,7 +906,7 @@ flowchart LR
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="check-final-status">Final status</h3>
 <div class="kb-section-body uk-container">
-<p><strong>What it checks.</strong> The Status is final: Released, Completed, Finished or Successful.</p>
+<p><strong>What it checks.</strong> The Status is final: Released, Completed, Finished, Successful or Degraded.</p>
 <p><strong>How to meet it.</strong> When the document is ready, set a final status. A draft or an open item gets fewer points (records: 10 of 20).</p>
 <div class="kb-code">
 <div class="kb-code-bar">
@@ -872,29 +950,36 @@ flowchart LR
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="skeletons">Skeletons</h2>
 <div class="kb-section-body uk-container">
-<p>A skeleton is the template the Add page starts a document from. The quality score checks that a document has the <code>##</code> sections of its skeleton: records use the skeleton of their <code>WorkType</code>, other documents the skeleton of their first <code>Category</code>.</p>
+<p>A skeleton is the template the Add page starts a document from. The quality score checks that a document has the <code>##</code> sections of its skeleton: records use the skeleton of their <code>WorkType</code>, knowledge documents (<code>WorkType: Knowledge</code>) the skeleton of their first <code>Category</code>.</p>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="skeleton-change">Change</h3>
 <div class="kb-section-body uk-container">
-<p>Sections: Overview, Impact, Rollback.</p>
+<p>Sections: Overview, Impact, Implementation plan, Verification, Rollback, Result.</p>
 <div class="kb-code kb-code-long">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Reference
 Category: Record
-WorkType: Change
+Date: YYYY-MM-DD
+DocType: Reference
+Downtime:
+DowntimeEnd:
+DowntimeStart:
+Environment:
 Priority: Normal
+Product:
+SID:
+ScheduledEnd:
+ScheduledStart:
+Scope:
 Status: New
 Summary:
 Tag:
+Team:
 Topic:
-Scope:
-Product:
+WorkType: Change
 ---
 
 # Title of the change
@@ -903,45 +988,98 @@ Product:
 
 Describe the change: what, where, when and why.
 
+- Type: Standard, Normal or Emergency.
+- Requested by: name the requester and the ticket.
+- Affected: list the systems and services.
+- Related: link the incidents, problems and changes behind it.
+
+### Approvals
+
+| Approval | Name | Date | Decision |
+|---|---|---|---|
+| Technical | Approver | YYYY-MM-DD | Approved |
+| Service owner or CAB | Approver | YYYY-MM-DD | Approved |
+
 ## Impact
 
-Describe the systems and users affected, and the downtime.
+Describe the business and technical impact: who loses what, and for how long.
+Set Downtime to Yes, with DowntimeStart and DowntimeEnd, when a service stops.
+
+### Risks
+
+| Risk | Probability | Impact | Mitigation |
+|---|---|---|---|
+| What can go wrong | High, Medium or Low | High, Medium or Low | How you prevent or limit it |
+
+List the dependencies: interfaces, jobs or teams that must be ready.
+
+## Implementation Plan
+
+List the prerequisites and the pre-checks, such as a recent backup and free disk space.
+
+1. Describe the first step, with its owner and its expected result.
+2. Describe the next step, with its owner and its expected result.
+
+```bash
+replace-with-the-command --and-its-options
+```
+
+## Verification
+
+Describe the checks after the change: services up, logs clean, users confirm.
 
 ## Rollback
 
-Describe how to undo the change if it fails.
+Say when to roll back: the decision criteria and the latest time to decide.
+
+1. Describe the first rollback step.
+2. Describe the next rollback step, up to the check that proves the old state is back.
+
+State how long a full rollback takes.
+
+## Result
+
+Record the outcome: Successful, Failed or Rolled back, with the actual start and end times.
+
+- Describe the deviations from the plan and the unexpected issues.
+- [ ] Describe the follow-up action, with its owner and due date (YYYY-MM-DD).
+- Name the lessons learned and the documents to update.
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="34">Show all 34 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="90">Show all 90 lines</button>
 </div>
 </div>
 </div>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="skeleton-incident">Incident</h3>
 <div class="kb-section-body uk-container">
-<p>Sections: Summary, Timeline, Root cause, Resolution.</p>
+<p>Sections: Summary, Timeline, Investigation, Root cause, Resolution, Follow-up actions.</p>
 <div class="kb-code kb-code-long">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Reference
 Category: Record
-WorkType: Incident
+Date: YYYY-MM-DD
+DetectedDate:
+DocType: Reference
+Environment:
 Priority: Normal
+Product:
+ResolvedDate:
+SID:
+Scope:
 Status: New
 Summary:
 Tag:
+Team:
 Topic:
-Scope:
-Product:
+WorkType: Incident
 ---
 
 # Title of the incident
@@ -950,49 +1088,74 @@ Product:
 
 Summarise what failed, for whom and for how long.
 
+- Affected: list the systems, services and users.
+- Business impact: say what stopped or slowed down.
+- Detected by: name the monitoring alert, the user report or the ticket.
+
 ## Timeline
 
-- HH:MM Describe the first event, such as the alert.
-- HH:MM Describe the next event, up to the recovery.
+Write HH:MM, or YYYY-MM-DD HH:MM when the incident spans more than one day.
+
+- HH:MM Incident detected: describe the alert or the first report.
+- HH:MM Investigation started: say who took it.
+- HH:MM Workaround applied or service restored.
+- HH:MM Root cause identified and permanent fix in place.
+
+## Investigation
+
+Describe the symptoms and the error messages, as users and the logs show them.
+
+```text
+Paste the relevant log lines or the error message.
+```
+
+List the diagnostic commands, what you tested and what you found.
+Name the vendor support case, if you opened one.
 
 ## Root Cause
 
-Explain why it failed.
+Explain why it failed. Link the change or the problem record behind it.
 
 ## Resolution
 
-Describe what fixed it, and what prevents it from happening again.
+Describe the workaround that restored the service and the permanent fix, with the commands and configuration changes.
+Say how you checked the fix and who confirmed that the service works again.
+
+## Follow-up Actions
+
+- [ ] Describe the preventive action, with its owner and due date (YYYY-MM-DD).
+- [ ] Write or update the knowledge article or procedure that would have helped.
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="39">Show all 39 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="68">Show all 68 lines</button>
 </div>
 </div>
 </div>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="skeleton-meeting">Meeting</h3>
 <div class="kb-section-body uk-container">
-<p>Sections: Objective, Attendees, Agenda, Notes, Action items.</p>
+<p>Sections: Objective, Attendees, Agenda, Notes, Decisions, Action items.</p>
 <div class="kb-code kb-code-long">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Reference
 Category: Minutes
-WorkType: Meeting
+Date: YYYY-MM-DD
+DocType: Reference
+Product:
+Scope:
 Status: New
 Summary:
 Tag:
+Team:
 Topic:
-Scope:
-Product:
+WorkType: Meeting
 ---
 
 # Title of the meeting
@@ -1000,10 +1163,11 @@ Product:
 ## Objective
 
 Say why the meeting took place and what it had to decide.
+Give the room or the call link, and link the minutes of the previous meeting.
 
 ## Attendees
 
-- List each attendee with their role.
+- List each attendee with their role. Mark the organiser and who was absent.
 
 ## Agenda
 
@@ -1012,18 +1176,22 @@ Say why the meeting took place and what it had to decide.
 
 ## Notes
 
-Record the discussion and the decisions taken.
+Record the discussion of each agenda item: technical details, risks found and open questions.
+
+## Decisions
+
+- Describe each decision, who took it and the record it leads to, such as a change.
 
 ## Action Items
 
-- [ ] Describe the action, with its owner and due date.
+- [ ] Describe the action, with its owner and due date (YYYY-MM-DD).
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="42">Show all 42 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="47">Show all 47 lines</button>
 </div>
 </div>
 </div>
@@ -1037,16 +1205,17 @@ Record the discussion and the decisions taken.
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Explanation
 Category: Note
+Date: YYYY-MM-DD
+DocType: Explanation
+Product:
+ReviewDate:
+Scope:
 Status: Draft
 Summary:
 Tag:
 Topic:
-Scope:
-Product:
+WorkType: Knowledge
 ---
 
 # Title of the note
@@ -1058,6 +1227,7 @@ Say what this note is about and why it matters.
 ## Details
 
 Explain the topic: background, how it works, what to keep in mind.
+Name the environment and the versions you tested it on.
 
 ## References
 
@@ -1077,16 +1247,16 @@ Explain the topic: background, how it works, what to keep in mind.
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Explanation
 Category: Post
+Date: YYYY-MM-DD
+DocType: Explanation
+Product:
+Scope:
 Status: Draft
 Summary:
 Tag:
 Topic:
-Scope:
-Product:
+WorkType: Knowledge
 ---
 
 # Title of the post
@@ -1117,17 +1287,22 @@ Write the body of the post: what happened, what changed, what it means for the r
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: How-to guide
 Category: Procedure
+Date: YYYY-MM-DD
+DocType: How-to guide
+Environment:
+Periodicity:
 Priority: Normal
+Product:
+ReviewDate:
+SID:
+Scope:
 Status: Draft
 Summary:
 Tag:
+Team:
 Topic:
-Scope:
-Product:
+WorkType: Knowledge
 ---
 
 # Title of the procedure
@@ -1135,32 +1310,41 @@ Product:
 ## Introduction
 
 Say what this procedure achieves and when to use it.
+Name the systems it applies to, how long it takes and the risk of running it.
 
 ## Prerequisites
 
 - Access, role or authorisation needed.
 - Systems, tools or files needed before you start.
+- Backup or maintenance window, if the procedure changes data.
 
 ## Steps
 
 1. Describe the first step.
-2. Describe the second step.
-3. Describe the third step.
+2. Describe the second step and the output you expect.
+3. Describe a conditional step: say when it applies and which step comes next.
 
 ```bash
 replace-with-the-command --and-its-options
 ```
 
+```text
+Paste the output you expect.
+```
+
+!!! warning "Risky step"
+    Say what can go wrong in this step and how to avoid it.
+
 ## Verification
 
-Explain how to check that the procedure worked.
+Explain how to check that the procedure worked, and what to do if a check fails.
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="44">Show all 44 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="58">Show all 58 lines</button>
 </div>
 </div>
 </div>
@@ -1174,16 +1358,16 @@ Explain how to check that the procedure worked.
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Reference
 Category: Report
+Date: YYYY-MM-DD
+DocType: Reference
+Product:
+Scope:
 Status: Draft
 Summary:
 Tag:
 Topic:
-Scope:
-Product:
+WorkType: Knowledge
 ---
 
 # Title of the report
@@ -1191,6 +1375,7 @@ Product:
 ## Executive Summary
 
 Summarise the main findings and the decision you need, in a few lines.
+State the period the report covers and where the data comes from.
 
 ## Findings
 
@@ -1200,40 +1385,41 @@ Summarise the main findings and the decision you need, in a few lines.
 
 ## Recommendations
 
-- Recommend the first action, with an owner and a date.
-- Recommend the next action, with an owner and a date.
+- Recommend the first action, with an owner and a due date (YYYY-MM-DD).
+- Recommend the next action, with an owner and a due date (YYYY-MM-DD).
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="35">Show all 35 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="36">Show all 36 lines</button>
 </div>
 </div>
 </div>
 <div class="kb-sect2 sect2 uk-border-rounded uk-padding-small">
 <h3 class="kb-h3" id="skeleton-task">Task</h3>
 <div class="kb-section-body uk-container">
-<p>Sections: Objective, Acceptance criteria, Notes.</p>
+<p>Sections: Objective, Acceptance criteria, Subtasks, Notes.</p>
 <div class="kb-code kb-code-long">
 <div class="kb-code-bar">
 <span class="kb-code-lang">markdown</span><button type="button" class="kb-code-copy kb-noprint" aria-label="Copy code"><span data-uk-icon="icon: copy" aria-hidden="true"></span><span class="kb-code-copy-text">Copy</span></button>
 </div>
 <pre><code class="language-markdown">---
 Author:
-Date: YYYY-MM-DD
-Version: 1.0
-DocType: Reference
 Category: Record
-WorkType: Task
+Date: YYYY-MM-DD
+DocType: Reference
+DueDate:
 Priority: Normal
+Product:
+Scope:
 Status: New
 Summary:
 Tag:
+Team:
 Topic:
-Scope:
-Product:
+WorkType: Task
 ---
 
 # Title of the task
@@ -1241,22 +1427,30 @@ Product:
 ## Objective
 
 Describe what this task must achieve and why.
+Link the incident, change or meeting it comes from, and name what it depends on.
 
 ## Acceptance Criteria
 
 - [ ] Describe the first condition for done.
 - [ ] Describe the second condition for done.
 
+## Subtasks
+
+- [ ] Describe the first subtask, with its owner.
+- [ ] Describe the next subtask, with its owner.
+
 ## Notes
 
-Record decisions, findings and links gathered while working.
+Record decisions, findings and links gathered while working, one dated line each.
+
+- YYYY-MM-DD Describe what you did or found.
 
 ## References
 
 - [SAP Note 0000000](https://me.sap.com/notes/0000000)
 - Link the documents this one builds on.
 </code></pre>
-<button type="button" class="kb-code-show kb-noprint" data-lines="35">Show all 35 lines</button>
+<button type="button" class="kb-code-show kb-noprint" data-lines="44">Show all 44 lines</button>
 </div>
 </div>
 </div>
@@ -1272,8 +1466,8 @@ Record decisions, findings and links gathered while working.
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -1325,6 +1519,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);

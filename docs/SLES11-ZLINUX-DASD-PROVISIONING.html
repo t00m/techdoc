@@ -3,30 +3,31 @@
 <head>
     <!-- PAGE METADATA :: START -->
     <meta charset="UTF-8">
-    <title>KB4IT - IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance</title>
+    <title>IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance - KB4IT</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="generator" content="KB4IT 0.10.0+unknown; techdoc 1.0.0+aa5e0096a0f6">
+    <meta name="generator" content="KB4IT 0.12.0+unknown; techdoc 1.4.0+fcf4143fe177">
     <!-- PAGE METADATA :: END -->
     <!-- SCRIPT FLAG :: START -->
     <!-- With JavaScript on, panels that a script switches are hidden until shown. -->
     <script>document.documentElement.classList.add('kb-js');</script>
     <!-- SCRIPT FLAG :: END -->
     <!-- STYLESHEETS :: START -->
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/Highlight/styles/github-dark.css">
-    <link rel="stylesheet" href="resources/themes/techdoc/framework/uikit/css/uikit.min.css">
+    <link rel="stylesheet" href="resources/vendor/highlight/styles/github-dark.css">
+    <link rel="stylesheet" href="resources/vendor/uikit/css/uikit.min.css">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/print.css" type="text/css" media="print">
     <link rel="stylesheet" href="resources/themes/techdoc/framework/kb4it/css/screen.css">
     <!-- STYLESHEETS :: END -->
     <!-- LIBRARIES :: START -->
-    <script src="resources/themes/techdoc/framework/Highlight/highlight.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit.min.js"></script>
-    <script src="resources/themes/techdoc/framework/uikit/js/uikit-icons.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery-3.5.1.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/jquery.dataTables.min.js"></script>
-    <script src="resources/themes/techdoc/framework/datatables/js/dataTables.uikit.min.js"></script>
+    <script src="resources/vendor/highlight/highlight.js"></script>
+    <script src="resources/vendor/uikit/js/uikit.min.js"></script>
+    <script src="resources/vendor/uikit/js/uikit-icons.min.js"></script>
+    <script src="resources/vendor/datatables/js/jquery-3.5.1.js"></script>
+    <script src="resources/vendor/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="resources/vendor/datatables/js/dataTables.uikit.min.js"></script>
     <!-- LIBRARIES :: END -->
     <script src="resources/themes/techdoc/framework/kb4it/js/page.js" defer></script>
     <script src="resources/themes/techdoc/framework/kb4it/js/blocks.js" defer></script>
+    <script src="resources/vendor/tablefilter/js/datatable-filter.js" defer></script>
     <script defer src="quality-index.js"></script>
     <script defer src="resources/themes/techdoc/framework/kb4it/js/quality.js"></script>
     <!-- DATATABLES SETUP :: START -->
@@ -42,12 +43,13 @@
                     autoWidth:      false,
                     scrollY:        'calc(100vh - 200px)',
                     scrollX:        true,
-                    scrollCollapse: false,
+                    scrollCollapse: true,
                     scroller:       false,
                     stateSave: false,
                     paging:   false,
                     info:     true,
-                    order: [[ 0, "desc" ]]
+                    // A table may set its own first order: data-kb-order='[[0, "asc"]]'.
+                    order: $(this).data('kbOrder') || [[ 0, "desc" ]]
                 });
             });
         });
@@ -64,8 +66,13 @@
 <meta property="og:title" content="IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KB4IT">
+<meta property="article:published_time" content="2011-07-14">
+<meta property="article:modified_time" content="2026-11-28T10:27:41+01:00">
+<meta property="article:section" content="Procedure">
+<meta property="article:tag" content="dasd">
 <meta property="og:description" content="This procedure documents the full storage provisioning workflow performed on an IBM z/Architecture Linux guest ( lxzlin02 , SUSE Linux Enterprise Server 11 on…">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["TechArticle", "HowTo"], "headline": "IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance", "name": "IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance", "description": "This procedure documents the full storage provisioning workflow performed on an IBM z/Architecture Linux guest ( lxzlin02 , SUSE Linux Enterprise Server 11 on…", "inLanguage": "en", "datePublished": "2011-07-14", "dateModified": "2026-11-28T10:27:41+01:00", "learningResourceType": "How-to guide", "keywords": "dasd", "about": [{"@type": "Thing", "name": "Installation"}, {"@type": "Thing", "name": "Configuration"}], "genre": "Procedure", "audience": {"@type": "Audience", "audienceType": "Infrastructure"}, "mentions": [{"@type": "SoftwareApplication", "name": "SUSE Linux Enterprise Server 11"}, {"@type": "SoftwareApplication", "name": "s390x"}, {"@type": "SoftwareApplication", "name": "Domino"}, {"@type": "SoftwareApplication", "name": "ReiserFS"}, {"@type": "SoftwareApplication", "name": "Linux"}]}]}</script>
 <link rel="icon" href="resources/themes/techdoc/images/logo.svg">
 <!-- /kb4it:meta -->
 </head>
@@ -97,6 +104,12 @@
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="bookmarks.html"><span data-uk-icon="bookmark"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Bookmarks</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="gallery.html"><span data-uk-icon="image"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Gallery</span></a>
+                                </li>
+                                <li class="uk-link-toggle">
+                                    <a class="uk-link-heading" href="diagrams.html"><span data-uk-icon="git-fork"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Diagrams</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="properties.html"><span data-uk-icon="database"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Properties</span></a>
@@ -192,10 +205,7 @@
                                 </li>
                                 <li class="uk-nav-divider">
                                 <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="javascript:location.reload();"><span data-uk-icon="refresh"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Reload page</span></a>
-                                </li>
-                                <li class="uk-link-toggle">
-                                    <a class="uk-link-heading" href="help.html"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
+                                    <a class="uk-link-heading" href="https://t00m.github.io/KB4IT/" target="_blank" rel="noopener"><span data-uk-icon="question"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">Help</span></a>
                                 </li>
                                 <li class="uk-link-toggle">
                                     <a class="uk-link-heading" href="about_app.html"><span data-uk-icon="info"></span><span class="uk-padding-small uk-padding-remove-bottom uk-padding-remove-bottom-right uk-padding-remove-top">About this app</span></a>
@@ -211,19 +221,51 @@
             <!-- LOGO MENU :: END -->
             <!-- PAGE TITLE :: START -->
             <!-- The title takes the room the left and right blocks leave, and is cut with an ellipsis. -->
-            <div class="kb4it-navbar-title">
+
+            <div class="kb4it-navbar-title kb4it-has-actions">
                 <ul class="uk-navbar-nav">
                     <li>
                         <a class="uk-link-toggle uk-text-primary" href="#" title="IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance"><span id="kb4it-page-title" class="uk-text-primary uk-text-small">IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance</span></a>
-
                         <!-- TITLE MENU :: START -->
-                        <!-- Shown on hover: the page actions in one row, then the table of contents. -->
-                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu">
-                            <!-- PAGE ACTIONS :: START -->
-                            <div class="kb4it-page-actions noprint">
+                        <!-- Shown on hover: the table of contents, below the whole bar so it never covers the actions. -->
+                        <div class="uk-navbar-dropdown uk-navbar-dropdown-bottom-center kb4it-title-menu" data-uk-drop="target-y: !.uk-navbar-container">
+                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
+<ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#background-what-is-dasd">Background - What Is DASD?</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#procedure">Procedure</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-1-fix-ssh-client-configuration">Step 1 - Fix SSH Client Configuration</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-2-identify-offline-dasd-devices">Step 2 - Identify Offline DASD Devices</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-3-bring-dasds-online">Step 3 - Bring DASDs Online</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-4-low-level-format-each-dasd">Step 4 - Low-Level Format Each DASD</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-5-create-dasd-partitions">Step 5 - Create DASD Partitions</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-6-create-physical-volumes">Step 6 - Create Physical Volumes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-7-extend-existing-volume-group-softdomvg">Step 7 - Extend Existing Volume Group (softdomvg)</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-8-create-new-volume-groups-for-intranet27">Step 8 - Create New Volume Groups for intranet27</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-9-create-logical-volumes">Step 9 - Create Logical Volumes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-10-create-reiserfs-filesystems">Step 10 - Create ReiserFS Filesystems</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-11-update-etcfstab">Step 11 - Update /etc/fstab</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#verification">Verification</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+                            </div>
+                        </div>
+                        <!-- TITLE MENU :: END -->
+                    </li>
+                </ul>
+                <!-- PAGE ACTIONS :: START -->
+                <!-- Always visible: one row of icons under the title. -->
+                <div class="kb4it-page-actions noprint">
         <!-- EDIT BUTTON :: START -->
         <a class="kb4it-page-action" data-uk-tooltip="title: Edit document" aria-label="Edit document" href="https://github.com/t00m/techdoc/edit/main/source/SLES11-ZLINUX-DASD-PROVISIONING.md" target="_blank"><span data-uk-icon="pencil"></span></a>
         <!-- EDIT BUTTON :: END -->
+        <!-- EDITOR BUTTON :: START -->
+        <a class="kb4it-page-action" href="add.html" data-kb-edit="SLES11-ZLINUX-DASD-PROVISIONING.md" data-uk-tooltip="title: Edit in the editor" aria-label="Edit in the editor"><span data-uk-icon="file-edit"></span></a>
+        <!-- EDITOR BUTTON :: END -->
         <!-- PROPERTIES BUTTON :: START -->
         <a class="kb4it-page-action" href="#kb-info-details" data-uk-tooltip="title: Document properties" aria-label="Document properties"><span data-uk-icon="icon: hashtag; ratio: 1.0;"></span></a>
         <!-- PROPERTIES BUTTON :: END -->
@@ -238,7 +280,7 @@
                     <div class="uk-grid-collapse uk-child-width-expand@s uk-flex-middle" data-uk-grid>
                         <div class="uk-padding-large uk-background-muted">
                             <div class="uk-text-lead uk-text-center uk-text-danger">Source</div>
-                            <div class="uk-text-lead">SLES11-ZLINUX-DASD-PROVISIONING.md&#160;<a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
+                            <div class="uk-text-lead">SLES11-ZLINUX-DASD-PROVISIONING.md <a onclick="copyToClipboard()" class="uk-icon-link uk-margin-small-right uk-link-toggle" data-uk-icon="icon: copy; ratio: 1.0" data-uk-tooltip="title: Copy to clipboard"></a>
 </div>
                             <div class=""><textarea id="source-code" class="uk-width-1-1 uk-height-viewport">---
 Category: Procedure
@@ -294,7 +336,7 @@ four-hex-digit device number allocated by the system administrator.
 The most common DASD type in IBM Z environments is **ECKD** (Extended Count Key Data),
 a track-and-cylinder geometry format that requires a low-level format (`dasdfmt`) before
 the device can be used. This is fundamentally different from conventional disks, where the
-physical format is done at the factory. ECKD geometry is expressed in cylinders &#215; heads
+physical format is done at the factory. ECKD geometry is expressed in cylinders × heads
 (tracks per cylinder), and the block size must be explicitly chosen - `4096` bytes is
 standard for modern Linux workloads.
  
@@ -395,7 +437,7 @@ The arguments are: `&lt;bus-id&gt; &lt;online=1&gt; &lt;ro=0&gt;`. Verify each d
 lsdasd
 ```
  
-Each device will be assigned a kernel block device name (`dasdu`, `dasdv`, `dasdw`, &#8230;).
+Each device will be assigned a kernel block device name (`dasdu`, `dasdv`, `dasdw`, …).
  
 ---
  
@@ -615,49 +657,32 @@ Expected final VG state for the new instance:
 
 
 
-                            </div>
-                            <!-- PAGE ACTIONS :: END -->
-                            <!-- TITLE MENU CONTENTS :: START -->
-                            <div class="uk-navbar-dropdown-nav kb4it-title-toc">
-<ul class="uk-nav uk-nav-default">
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#background-what-is-dasd">Background - What Is DASD?</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle">
-<a class="uk-link-heading" href="#procedure">Procedure</a><ul>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-1-fix-ssh-client-configuration">Step 1 - Fix SSH Client Configuration</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-2-identify-offline-dasd-devices">Step 2 - Identify Offline DASD Devices</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-3-bring-dasds-online">Step 3 - Bring DASDs Online</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-4-low-level-format-each-dasd">Step 4 - Low-Level Format Each DASD</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-5-create-dasd-partitions">Step 5 - Create DASD Partitions</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-6-create-physical-volumes">Step 6 - Create Physical Volumes</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-7-extend-existing-volume-group-softdomvg">Step 7 - Extend Existing Volume Group (softdomvg)</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-8-create-new-volume-groups-for-intranet27">Step 8 - Create New Volume Groups for intranet27</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-9-create-logical-volumes">Step 9 - Create Logical Volumes</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-10-create-reiserfs-filesystems">Step 10 - Create ReiserFS Filesystems</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-11-update-etcfstab">Step 11 - Update /etc/fstab</a></li>
-</ul>
-</li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#verification">Verification</a></li>
-<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#troubleshooting">Troubleshooting</a></li>
-</ul>
-                            </div>
-                            <!-- TITLE MENU CONTENTS :: END -->
-                        </div>
-                        <!-- TITLE MENU :: END -->
-                    </li>
-                </ul>
+                </div>
+                <!-- PAGE ACTIONS :: END -->
             </div>
             <!-- PAGE TITLE :: END -->
-            <!-- SEARCH BUTTON :: START -->
+            <!-- TOP BAR BUTTONS :: START -->
             <div class="uk-navbar-right">
                 <ul class="uk-navbar-nav noprint">
+                    <!-- FOCUS BUTTON :: START -->
+                    <!-- A switch: hides everything but the top bar, the document and the side table of contents. "focus_mode": true starts it on. -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading kb-focus-toggle" href="#" role="button" aria-pressed="false" title="Focus mode" aria-label="Focus mode" data-kb-focus><span class="kb-focus-enter" data-uk-icon="expand"></span><span class="kb-focus-leave" data-uk-icon="shrink"></span></a>
+                    </li>
+                    <!-- FOCUS BUTTON :: END -->
+                    <!-- RELOAD BUTTON :: START -->
+                    <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
+                        <a class="uk-link-heading" href="javascript:location.reload();" title="Reload page" aria-label="Reload page"><span data-uk-icon="refresh"></span></a>
+                    </li>
+                    <!-- RELOAD BUTTON :: END -->
+                    <!-- SEARCH BUTTON :: START -->
                     <li class="uk-card uk-card-small uk-card-hover uk-padding-small uk-padding-remove-vertical">
                         <a class="uk-link-heading" href="#kb4it-search-modal" title="Search (/ or Ctrl+K)" aria-label="Search" data-uk-toggle><span data-uk-icon="search"></span></a>
                     </li>
+                    <!-- SEARCH BUTTON :: END -->
                 </ul>
             </div>
-            <!-- SEARCH BUTTON :: END -->
+            <!-- TOP BAR BUTTONS :: END -->
         </nav>
     </div>
     <!-- SEARCH DIALOG :: START -->
@@ -667,10 +692,10 @@ Expected final VG state for the new instance:
     <input id="kb4it-search-input" class="kb4it-search-input" type="search" name="q" placeholder="Search" autocomplete="off" aria-label="Search the site">
     <div id="kb4it-search-dropdown" class="kb4it-search-dropdown" hidden></div>
 </form>
-<link rel="stylesheet" href="resources/common/css/kb4it-search.css">
+<link rel="stylesheet" href="resources/vendor/search/css/kb4it-search.css">
 <script defer src="search-index.js"></script>
-<script defer src="resources/common/js/kb4it-search.js"></script>
-<script defer src="resources/common/js/kb4it-search-ui.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search.js"></script>
+<script defer src="resources/vendor/search/js/kb4it-search-ui.js"></script>
 
         </div>
     </div>
@@ -693,7 +718,7 @@ Expected final VG state for the new instance:
 <!-- CONTENT :: START -->
 <div class="uk-container uk-container-center">
 <!-- MAIN CONTENT :: START -->
-<main class="kb-main">
+<main class="kb-main kb-main-sidebar">
     <div class="kb-main-body">
     <!-- PRINT HEADER :: START -->
     <!-- Shown only on paper: the document title above the contents. -->
@@ -701,10 +726,13 @@ Expected final VG state for the new instance:
         <h1 class="kb-print-doc-title">IBM zLinux - DASD Provisioning and LVM Storage Setup for a New Domino Instance</h1>
     </div>
     <!-- PRINT HEADER :: END -->
+    <!-- DOCUMENT META :: START -->
+    <!-- Header strip, banners and info card; focus mode hides them. -->
+    <div class="kb-doc-meta">
 
 <!-- HEADER STRIP :: START -->
 <div class="kb-doc-strip">
-    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 60 of 100, Complete" aria-label="Quality 60 of 100, Complete"><span class="kb-q-emblem kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="60 100" stroke-linecap="round"></circle></svg><span class="num">60</span></span></a>
+    <a class="kb-q-emblem-link kb-noprint" href="#kb-info-quality" title="Quality 59 of 100, Basic" aria-label="Quality 59 of 100, Basic"><span class="kb-q-emblem kb-q-basic"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3.5"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="59 100" stroke-linecap="round"></circle></svg><span class="num">59</span></span></a>
     <a class="uk-label kb-badge kb-label-doctype" href="DocType_How-to_guide.html" title="DocType: How-to guide">How-to guide</a>
     <span class="meta">
         <span><span class="k">Date</span>
@@ -747,105 +775,105 @@ Expected final VG state for the new instance:
                 <div class="kb-group">
                     <h3>Classification</h3>
                     <dl>
-                        <dt>DocType</dt>
+                        <dt title="DocType">DocType</dt>
                         <dd>
-                            <a href="DocType_How-to_guide.html">How-to guide</a>
+                            <span class="kb-item"><a class="kb-val" href="DocType_How-to_guide.html" title="How-to guide">How-to guide</a></span>
                         </dd>
-                        <dt>Category</dt>
+                        <dt title="Category">Category</dt>
                         <dd>
-                            <a href="Category_Procedure.html">Procedure</a>
+                            <span class="kb-item"><a class="kb-val" href="Category_Procedure.html" title="Procedure">Procedure</a></span>
                         </dd>
-                        <dt>Topic</dt>
+                        <dt title="Topic">Topic</dt>
                         <dd>
-                            <a href="Topic_Installation.html">Installation</a>,
-                            <a href="Topic_Configuration.html">Configuration</a>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Installation.html" title="Installation">Installation</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Topic_Configuration.html" title="Configuration">Configuration</a></span>
                         </dd>
-                        <dt>Scope</dt>
+                        <dt title="Scope">Scope</dt>
                         <dd>
-                            <a href="Scope_Infrastructure.html">Infrastructure</a>
+                            <span class="kb-item"><a class="kb-val" href="Scope_Infrastructure.html" title="Infrastructure">Infrastructure</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Systems</h3>
                     <dl>
-                        <dt>Product</dt>
+                        <dt title="Product">Product</dt>
                         <dd>
-                            <a href="Product_SUSE_Linux_Enterprise_Server_11.html">SUSE Linux Enterprise Server 11</a>,
-                            <a href="Product_s390x.html">s390x</a>,
-                            <a href="Product_Domino.html">Domino</a>,
-                            <a href="Product_ReiserFS.html">ReiserFS</a>
+                            <span class="kb-item"><a class="kb-val" href="Product_SUSE_Linux_Enterprise_Server_11.html" title="SUSE Linux Enterprise Server 11">SUSE Linux Enterprise Server 11</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Product_s390x.html" title="s390x">s390x</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Product_Domino.html" title="Domino">Domino</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Product_ReiserFS.html" title="ReiserFS">ReiserFS</a></span>
                         </dd>
-                        <dt>Environment</dt>
+                        <dt title="Environment">Environment</dt>
                         <dd>
-                            <a href="Environment_Production.html">Production</a>
+                            <span class="kb-item"><a class="kb-val" href="Environment_Production.html" title="Production">Production</a></span>
                         </dd>
-                        <dt>OS</dt>
+                        <dt title="OS">OS</dt>
                         <dd>
-                            <a href="OS_Linux.html">Linux</a>
+                            <span class="kb-item"><a class="kb-val" href="OS_Linux.html" title="Linux">Linux</a></span>
                         </dd>
-                        <dt>Server</dt>
+                        <dt title="Server">Server</dt>
                         <dd>
-                            <a href="Server_lxzlin01.html">lxzlin01</a>,
-                            <a href="Server_lxzlin02.html">lxzlin02</a>
+                            <span class="kb-item"><a class="kb-val" href="Server_lxzlin01.html" title="lxzlin01">lxzlin01</a>,</span>
+                            <span class="kb-item"><a class="kb-val" href="Server_lxzlin02.html" title="lxzlin02">lxzlin02</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Technical objects</h3>
                     <dl>
-                        <dt>Command</dt>
+                        <dt title="Command">Command</dt>
                         <dd>
-                            <a class="kb-obj" href="Command_ssh.html">ssh</a>
-                            <a class="kb-obj" href="Command_vi.html">vi</a>
-                            <a class="kb-obj" href="Command_chown.html">chown</a>
-                            <a class="kb-obj" href="Command_ls.html">ls</a>
-                            <a class="kb-obj" href="Command_lsdasd.html">lsdasd</a>
-                            <a class="kb-obj" href="Command_dasd_configure.html">dasd_configure</a>
-                            <a class="kb-obj" href="Command_dasdfmt.html">dasdfmt</a>
-                            <a class="kb-obj" href="Command_fdasd.html">fdasd</a>
-                            <a class="kb-obj" href="Command_pvcreate.html">pvcreate</a>
-                            <a class="kb-obj" href="Command_vgs.html">vgs</a>
-                            <a class="kb-obj" href="Command_vgextend.html">vgextend</a>
-                            <a class="kb-obj" href="Command_vgcreate.html">vgcreate</a>
-                            <a class="kb-obj" href="Command_lvcreate.html">lvcreate</a>
-                            <a class="kb-obj" href="Command_lvs.html">lvs</a>
-                            <a class="kb-obj" href="Command_mkreiserfs.html">mkreiserfs</a>
-                            <a class="kb-obj" href="Command_cp.html">cp</a>
+                            <a class="kb-obj kb-val" href="Command_ssh.html" title="ssh">ssh</a>
+                            <a class="kb-obj kb-val" href="Command_vi.html" title="vi">vi</a>
+                            <a class="kb-obj kb-val" href="Command_chown.html" title="chown">chown</a>
+                            <a class="kb-obj kb-val" href="Command_ls.html" title="ls">ls</a>
+                            <a class="kb-obj kb-val" href="Command_lsdasd.html" title="lsdasd">lsdasd</a>
+                            <a class="kb-obj kb-val" href="Command_dasd_configure.html" title="dasd_configure">dasd_configure</a>
+                            <a class="kb-obj kb-val" href="Command_dasdfmt.html" title="dasdfmt">dasdfmt</a>
+                            <a class="kb-obj kb-val" href="Command_fdasd.html" title="fdasd">fdasd</a>
+                            <a class="kb-obj kb-val" href="Command_pvcreate.html" title="pvcreate">pvcreate</a>
+                            <a class="kb-obj kb-val" href="Command_vgs.html" title="vgs">vgs</a>
+                            <a class="kb-obj kb-val" href="Command_vgextend.html" title="vgextend">vgextend</a>
+                            <a class="kb-obj kb-val" href="Command_vgcreate.html" title="vgcreate">vgcreate</a>
+                            <a class="kb-obj kb-val" href="Command_lvcreate.html" title="lvcreate">lvcreate</a>
+                            <a class="kb-obj kb-val" href="Command_lvs.html" title="lvs">lvs</a>
+                            <a class="kb-obj kb-val" href="Command_mkreiserfs.html" title="mkreiserfs">mkreiserfs</a>
+                            <a class="kb-obj kb-val" href="Command_cp.html" title="cp">cp</a>
                         </dd>
-                        <dt>Filesystem</dt>
+                        <dt title="Filesystem">Filesystem</dt>
                         <dd>
-                            <a class="kb-obj" href="Filesystem_etc.html">/etc</a>
-                            <a class="kb-obj" href="Filesystem_etcfstab.html">/etc/fstab</a>
-                            <a class="kb-obj" href="Filesystem_dev.html">/dev</a>
-                            <a class="kb-obj" href="Filesystem_tmp.html">/tmp</a>
-                            <a class="kb-obj" href="Filesystem_intranet27.html">/intranet27</a>
+                            <a class="kb-obj kb-val" href="Filesystem_etc.html" title="/etc">/etc</a>
+                            <a class="kb-obj kb-val" href="Filesystem_etcfstab.html" title="/etc/fstab">/etc/fstab</a>
+                            <a class="kb-obj kb-val" href="Filesystem_dev.html" title="/dev">/dev</a>
+                            <a class="kb-obj kb-val" href="Filesystem_tmp.html" title="/tmp">/tmp</a>
+                            <a class="kb-obj kb-val" href="Filesystem_intranet27.html" title="/intranet27">/intranet27</a>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Lifecycle</h3>
                     <dl>
-                        <dt>Date</dt>
+                        <dt title="Date">Date</dt>
                         <dd>
-                            <a href="events_20110714.html">2011-07-14 00:00:00</a>
+                            <span class="kb-item"><a class="kb-val" href="events_20110714.html" title="2011-07-14">2011-07-14</a></span>
                         </dd>
                     </dl>
                 </div>
                 <div class="kb-group">
                     <h3>Other</h3>
                     <dl>
-                        <dt>Filename</dt>
+                        <dt title="Filename">Filename</dt>
                         <dd>
-                            <a href="Filename_fstab.html">fstab</a>
+                            <span class="kb-item"><a class="kb-val" href="Filename_fstab.html" title="fstab">fstab</a></span>
                         </dd>
-                        <dt>Subsystem</dt>
+                        <dt title="Subsystem">Subsystem</dt>
                         <dd>
-                            <a href="Subsystem_LVM.html">LVM</a>
+                            <span class="kb-item"><a class="kb-val" href="Subsystem_LVM.html" title="LVM">LVM</a></span>
                         </dd>
-                        <dt>Tag</dt>
+                        <dt title="Tag">Tag</dt>
                         <dd>
-                            <a href="Tag_dasd.html">dasd</a>
+                            <span class="kb-item"><a class="kb-val" href="Tag_dasd.html" title="dasd">dasd</a></span>
                         </dd>
                     </dl>
                 </div>
@@ -856,18 +884,18 @@ Expected final VG state for the new instance:
         <div id="kb-info-quality" class="kb-noprint">
             <h2 class="kb-info-heading">Quality</h2>
 
-<div class="kb-q-panel kb-q-complete">
+<div class="kb-q-panel kb-q-basic">
     <div>
-        <span class="kb-q-emblem big kb-q-complete"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="60 100" stroke-linecap="round"></circle></svg><span class="num">60</span></span>
-        <div class="kb-q-chipline"><a class="kb-q-chip kb-q-complete" href="quality-guide.html#tiers" title="Tiers: Exemplary 75 and up, Complete 60 to 74, Basic 40 to 59, Stub under 40" data-uk-tooltip="pos: top-left">
-            Complete</a></div>
+        <span class="kb-q-emblem big kb-q-basic"><svg viewbox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eee" stroke-width="3"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="59 100" stroke-linecap="round"></circle></svg><span class="num">59</span></span>
+        <div class="kb-q-chipline"><a class="kb-q-chip kb-q-basic" href="quality-guide.html#tiers" title="Tiers: Exemplary 75 and up, Complete 60 to 74, Basic 40 to 59, Stub under 40" data-uk-tooltip="pos: top-left">
+            Basic</a></div>
         <div class="kb-q-rank" data-kb-doc="SLES11-ZLINUX-DASD-PROVISIONING.html"></div>
     </div>
     <div>
         <div class="kb-q-dim" data-kb-dim="findable" title="Can a reader find the document and know what it is? Points for the frontmatter keys, known values and a Summary." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-findable">Findable</a></span>
-            <span class="kb-q-bar"><span class="fill" style="width: 67%"></span><span class="kb-q-tick"></span></span>
-            <span>10 / 15</span>
+            <span class="kb-q-bar"><span class="fill" style="width: 60%"></span><span class="kb-q-tick"></span></span>
+            <span>9 / 15</span>
         </div>
         <div class="kb-q-dim" data-kb-dim="structured" title="Is it organised like its kind? Points for sections, a first section that gives context, the shape of its type and the sections of its skeleton." data-uk-tooltip="pos: top-left">
             <span><a href="quality-guide.html#dim-structured">Structured</a></span>
@@ -890,14 +918,14 @@ Expected final VG state for the new instance:
             <span>3 / 20</span>
         </div>
         <ul class="kb-q-checks">
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
-            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
-            <li class="ok" title="Status, Priority and DocType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority and DocType</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Date key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">DocType key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Category key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Tag key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Topic key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Scope key</a></li>
+            <li class="ok" title="The frontmatter has the core keys: Author, Date, DocType, Category, WorkType, Status, Tag, Topic, Scope and Product." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-core-keys">Product key</a></li>
+            <li class="ok" title="Status, Priority, DocType, Category and WorkType use values the theme knows, so lists, colours and filters work." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-known-values">Known values for Status, Priority, DocType, Category and WorkType</a></li>
             <li class="ok" title="The body is split into `##` sections, so readers can skim it and the table of contents works." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-sections">Two or more sections</a></li>
             <li class="ok" title="The first section gives context: Description, Introduction, Overview, Summary, Objective, Context or Problem." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-context">Opens with context</a></li>
             <li class="ok" title="The body has the shape of its DocType." data-uk-tooltip="pos: top-left"><a href="quality-guide.html#check-doctype-fit">Fits a how-to guide: numbered steps or a command</a></li>
@@ -936,6 +964,9 @@ Expected final VG state for the new instance:
             <li class="todo" title='Add "Author: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Author key</a><span class="gain">+1</span>
 </li>
+            <li class="todo" title='Add "WorkType: Knowledge" for a procedure, note, post or report; Change, Incident, Task or Meeting for a record.' data-uk-tooltip="pos: top-left">
+<a href="quality-guide.html#check-core-keys">Add the WorkType key</a><span class="gain">+1</span>
+</li>
             <li class="todo" title='Add "Status: ..." to the frontmatter, between the --- lines.' data-uk-tooltip="pos: top-left">
 <a href="quality-guide.html#check-core-keys">Add the Status key</a><span class="gain">+1</span>
 </li>
@@ -956,9 +987,10 @@ Expected final VG state for the new instance:
                 <dd>
 <code>SLES11-ZLINUX-DASD-PROVISIONING.md</code>: <a href="#modal-full-source" data-uk-toggle>View source</a>
                     , <a href="https://github.com/t00m/techdoc/edit/main/source/SLES11-ZLINUX-DASD-PROVISIONING.md" target="_blank" rel="noopener">Edit</a>
+                    , <a href="add.html" data-kb-edit="SLES11-ZLINUX-DASD-PROVISIONING.md">Edit in the editor</a>
                 </dd>
                 <dt>Built</dt>
-                <dd>Monday, October 26, 2026 at 21:41</dd>
+                <dd>Saturday, November 28, 2026 at 09:27</dd>
             </dl>
         </div>
         <!-- HISTORY PANEL :: END -->
@@ -966,6 +998,8 @@ Expected final VG state for the new instance:
 </section>
 <!-- INFO CARD :: END -->
 
+    </div>
+    <!-- DOCUMENT META :: END -->
     <!-- TABLE OF CONTENTS :: START -->
     <details id="kb-toc-inline" open class="kb-toc-panel">
         <summary class="kb-toc-summary">Table of Contents</summary>
@@ -1059,7 +1093,7 @@ four-hex-digit device number allocated by the system administrator.</p>
 <p>The most common DASD type in IBM Z environments is <strong>ECKD</strong> (Extended Count Key Data),
 a track-and-cylinder geometry format that requires a low-level format (<code>dasdfmt</code>) before
 the device can be used. This is fundamentally different from conventional disks, where the
-physical format is done at the factory. ECKD geometry is expressed in cylinders &#215; heads
+physical format is done at the factory. ECKD geometry is expressed in cylinders × heads
 (tracks per cylinder), and the block size must be explicitly chosen - <code>4096</code> bytes is
 standard for modern Linux workloads.</p>
 <p>The other type visible in this environment is <strong>FBA</strong> (Fixed Block Architecture), which
@@ -1071,7 +1105,7 @@ A DASD must be explicitly brought <strong>online</strong> via <code>dasd_configu
 recognises it - devices allocated to the LPAR but not yet activated appear as <code>offline</code>
 in <code>lsdasd -a</code> output.</p>
 <p>The toolchain used in this procedure maps directly to the DASD lifecycle:</p>
-<div class="kb-table uk-overflow-auto"><table>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
 <thead>
 <tr>
 <th>Tool</th>
@@ -1157,7 +1191,7 @@ use the cached key from <code>~/.known_hosts</code>.</p>
 </code></pre>
 </div>
 <p>Devices confirmed offline and ready for provisioning in this session:</p>
-<div class="kb-table uk-overflow-auto"><table>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
 <thead>
 <tr>
 <th>Bus-ID</th>
@@ -1224,7 +1258,7 @@ dasd_configure 0.0.0320 1 0
 <pre><code class="language-bash">lsdasd
 </code></pre>
 </div>
-<p>Each device will be assigned a kernel block device name (<code>dasdu</code>, <code>dasdv</code>, <code>dasdw</code>, &#8230;).</p>
+<p>Each device will be assigned a kernel block device name (<code>dasdu</code>, <code>dasdv</code>, <code>dasdw</code>, …).</p>
 <hr>
 </div>
 </div>
@@ -1459,7 +1493,7 @@ lvs
 </code></pre>
 </div>
 <p>Expected final VG state for the new instance:</p>
-<div class="kb-table uk-overflow-auto"><table>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
 <thead>
 <tr>
 <th>VG</th>
@@ -1499,7 +1533,7 @@ lvs
 <div class="kb-sect1 uk-margin-small-bottom uk-card uk-card-small uk-card-body uk-border-rounded">
 <h2 class="kb-h2" id="troubleshooting">Troubleshooting</h2>
 <div class="kb-section-body uk-container">
-<div class="kb-table uk-overflow-auto"><table>
+<div class="kb-table uk-overflow-auto"><table class="uk-table uk-table-small uk-table-divider uk-table-hover uk-table-striped">
 <thead>
 <tr>
 <th>Symptom</th>
@@ -1548,6 +1582,38 @@ lvs
     </div>
     <!-- DOCUMENT BODY :: END -->
     </div>
+    <!-- SIDE TABLE OF CONTENTS :: START -->
+    <aside class="kb-toc-sidebar kb-noprint" aria-label="Table of contents">
+        <div class="kb-toc-sidebar-actions">
+            <button class="uk-icon-button" type="button" data-kb-fold-all="open" title="Expand all sections" aria-label="Expand all sections" data-uk-icon="icon: plus"></button>
+            <button class="uk-icon-button" type="button" data-kb-fold-all="close" title="Collapse all sections" aria-label="Collapse all sections" data-uk-icon="icon: minus"></button>
+        </div>
+        <nav class="kb-toc-nav kb-toc-sidebar-nav" data-uk-scrollspy-nav="closest: li; scroll: true; offset: 80">
+            <ul class="uk-nav uk-nav-default">
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#overview">Overview</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#background-what-is-dasd">Background - What Is DASD?</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#prerequisites">Prerequisites</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle">
+<a class="uk-link-heading" href="#procedure">Procedure</a><ul>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-1-fix-ssh-client-configuration">Step 1 - Fix SSH Client Configuration</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-2-identify-offline-dasd-devices">Step 2 - Identify Offline DASD Devices</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-3-bring-dasds-online">Step 3 - Bring DASDs Online</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-4-low-level-format-each-dasd">Step 4 - Low-Level Format Each DASD</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-5-create-dasd-partitions">Step 5 - Create DASD Partitions</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-6-create-physical-volumes">Step 6 - Create Physical Volumes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-7-extend-existing-volume-group-softdomvg">Step 7 - Extend Existing Volume Group (softdomvg)</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-8-create-new-volume-groups-for-intranet27">Step 8 - Create New Volume Groups for intranet27</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-9-create-logical-volumes">Step 9 - Create Logical Volumes</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-10-create-reiserfs-filesystems">Step 10 - Create ReiserFS Filesystems</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#step-11-update-etcfstab">Step 11 - Update /etc/fstab</a></li>
+</ul>
+</li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#verification">Verification</a></li>
+<!-- TOC TOP --><li class="uk-link-toggle"><a class="uk-link-heading" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+        </nav>
+    </aside>
+    <!-- SIDE TABLE OF CONTENTS :: END -->
 </main>
 <!-- MAIN CONTENT :: END -->
 <!-- BACK TO TOP :: START -->
@@ -1555,8 +1621,8 @@ lvs
 <!-- BACK TO TOP :: END -->
 <!-- FOOTER :: START -->
 <footer class="kb-footer">
-    <a class="kb-footer-top" href="#">&#8593; Back to top</a>
-    <span class="kb-footer-meta">Last updated Monday, October 26, 2026 at 21:41</span>
+    <a class="kb-footer-top" href="#">↑ Back to top</a>
+    <span class="kb-footer-meta">Last updated Saturday, November 28, 2026 at 09:27</span>
 </footer>
 <!-- FOOTER :: END -->
 </div>
@@ -1608,6 +1674,17 @@ function copyToClipboard() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
         sync();
+    });
+    // The Expand all and Collapse all buttons of the side table of contents.
+    document.querySelectorAll('[data-kb-fold-all]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var open = button.getAttribute('data-kb-fold-all') === 'open';
+            sects.forEach(function(s) {
+                s.classList.toggle('kb-closed', !open);
+                var h = s.firstElementChild;
+                if (h && h.classList.contains('kb-fold-toggle')) h.setAttribute('aria-expanded', String(open));
+            });
+        });
     });
     function reveal(id) {
         var target = id && document.getElementById(id);
