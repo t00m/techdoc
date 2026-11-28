@@ -20,6 +20,7 @@
         "Report",
         "Task"
     ],
+    "focus_mode": true,
     "force": false,
     "git": true,
     "git_branch": "main",
@@ -32,6 +33,12 @@
     ],
     "logo": "resources/themes/techdoc/images/logo.svg",
     "logo_alt": "",
+    "markdown": {
+        "extensions": [
+            "pymdownx.superfences",
+            "pymdownx.tasklist"
+        ]
+    },
     "menu": [
         "Author",
         "Category",
@@ -44,10 +51,18 @@
         "Team",
         "Topic"
     ],
+    "seo": {
+        "lang": "en",
+        "index": true,
+        "noindex_keys": true,
+        "structured_data": true
+    },
     "sort": "Date",
     "source": "source",
     "target": "docs",
     "theme": "techdoc",
+    "timezone": "Europe/Madrid",
     "title": "t00m's tech notes",
+    "toc_sidebar": true,
     "webserver": false
 }
